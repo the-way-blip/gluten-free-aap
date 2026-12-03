@@ -3,10 +3,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LEARN_GUIDES } from "@/lib/learn-content";
 import { LEARN_PAGE, learnSlug, findGuide } from "@/lib/learn-pages";
-import { SITE, clip, breadcrumbLd } from "@/lib/seo";
+import { SITE, breadcrumbLd, socialMeta, metaDescription } from "@/lib/seo";
 import { GuideCta, JsonLd } from "@/components/GuideCta";
 
-/** Public, server-rendered version of one Learn guide. */
+/** Public, server-rendered version of one Learn guide. Unknown guides 404. */
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return LEARN_GUIDES.map((g) => ({ guide: learnSlug(g) }));
@@ -16,11 +17,14 @@ export function generateMetadata({ params }: { params: { guide: string } }): Met
   const g = findGuide(params.guide);
   if (!g) return {};
   const meta = LEARN_PAGE[g.id];
-  const first = g.sections[0]?.points.slice(0, 2).join(" ") ?? "";
+  const title = meta?.title ?? `${g.title} | Sift`;
+  const description = metaDescription(g.blurb) || g.blurb;
+  const url = `${SITE}/learn/${params.guide}`;
   return {
-    title: meta?.title ?? `${g.title} | Sift`,
-    description: clip(`${g.blurb} ${first}`),
-    alternates: { canonical: `${SITE}/learn/${params.guide}` },
+    title,
+    description,
+    alternates: { canonical: url },
+    ...socialMeta(title, description, url),
   };
 }
 

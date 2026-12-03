@@ -24,7 +24,7 @@ export function AppStoreBadge({
 }: {
   className?: string;
   height?: number;
-  /** Page type for the App Store campaign token (`pt`), e.g. "holiday". */
+  /** Page type for the App Store campaign token (`pt`), e.g. "home", "eat", or "holiday". */
   pageType?: string;
   /** Page slug for the campaign token (`ct`). Defaults to the page type. */
   slug?: string;

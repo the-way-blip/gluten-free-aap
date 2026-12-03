@@ -2,11 +2,12 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PUBLIC_RECIPES, recipeSlug, findRecipe, cuisineLabel } from "@/lib/recipe-pages";
-import { SITE, clip, breadcrumbLd } from "@/lib/seo";
+import { SITE, clip, breadcrumbLd, socialMeta } from "@/lib/seo";
 import { GuideCta, JsonLd } from "@/components/GuideCta";
 import { RECIPE_IMAGES, pexelsSrc, schemaImages } from "@/lib/recipe-images";
 
 /** Public, server-rendered page for one of Sift's built-in gluten-free recipes. */
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return PUBLIC_RECIPES.map((r) => ({ slug: recipeSlug(r) }));
@@ -16,19 +17,32 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const r = findRecipe(params.slug);
   if (!r) return {};
   const t = `Gluten-Free ${r.title} Recipe`;
+  const title = t.length + 7 <= 60 ? `${t} | Sift` : t;
+  const description = clip(`${r.description} Ready in ${r.time} minutes, serves ${r.servings}.`);
+  const url = `${SITE}/gluten-free-recipes/${params.slug}`;
+  const img = RECIPE_IMAGES[params.slug];
   return {
-    title: t.length + 7 <= 60 ? `${t} | Sift` : t,
-    description: clip(`${r.description} Ready in ${r.time} minutes, serves ${r.servings}.`),
-    alternates: { canonical: `${SITE}/gluten-free-recipes/${params.slug}` },
-    ...(RECIPE_IMAGES[params.slug]
+    title,
+    description,
+    alternates: { canonical: url },
+    ...socialMeta(title, description, url),
+    ...(img
       ? {
           openGraph: {
-            type: "article",
+            title,
+            description,
+            type: "article" as const,
             siteName: "Sift",
             locale: "en_US",
-            title: t,
-            url: `${SITE}/gluten-free-recipes/${params.slug}`,
-            images: [{ url: pexelsSrc(RECIPE_IMAGES[params.slug], 1200, 630), width: 1200, height: 630, alt: RECIPE_IMAGES[params.slug].alt }],
+            url,
+            images: [
+              {
+                url: pexelsSrc(img, 1200, 630),
+                width: 1200,
+                height: 630,
+                alt: img.alt,
+              },
+            ],
           },
         }
       : {}),

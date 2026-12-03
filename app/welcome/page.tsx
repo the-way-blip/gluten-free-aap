@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { AppStoreBadge, APP_STORE_URL } from "@/components/AppStoreBadge";
+import { AppStoreBadge } from "@/components/AppStoreBadge";
+import { APP_STORE_URL } from "@/lib/app-store";
 
 /**
  * Public marketing homepage. Middleware rewrites eatsift.app/ → /welcome for
@@ -8,17 +9,34 @@ import { AppStoreBadge, APP_STORE_URL } from "@/components/AppStoreBadge";
  * is client-rendered and shows only "Loading Sift…" to crawlers and new visitors.
  * The iOS app loads sift-self.vercel.app, so it never sees this page.
  */
+const SHARE_TITLE = "Sift — Gluten-Free Made Easy";
+const SHARE_DESCRIPTION =
+  "Turn any recipe gluten-free, check labels, and order safely at 80+ chains. Free on iPhone.";
+
 export const metadata: Metadata = {
   title: "Sift — Gluten-Free Made Easy | Recipes, Restaurants & Label Checks",
   description:
     "Turn any recipe gluten-free, check ingredient labels, and see what's safe to order at 80+ restaurant chains. Free on iPhone, with a 7-day free Premium trial.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Sift — Gluten-Free Made Easy",
-    description:
-      "Turn any recipe gluten-free, check labels, and order safely at 80+ chains. Free on iPhone.",
+    title: SHARE_TITLE,
+    description: SHARE_DESCRIPTION,
     url: "https://eatsift.app",
-    images: ["/ad/sift-ad-import.png"],
+    siteName: "Sift",
+    type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Sift — Gluten-free, made easy. Recipes, restaurants, and label checks.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SHARE_TITLE,
+    description: SHARE_DESCRIPTION,
   },
 };
 
@@ -48,7 +66,7 @@ const FEATURES = [
 const jsonLd = [
   {
     "@context": "https://schema.org",
-    "@type": "MobileApplication",
+    "@type": ["MobileApplication", "SoftwareApplication"],
     name: "Sift - Gluten-Free Made Easy",
     operatingSystem: "iOS",
     applicationCategory: "HealthApplication",
@@ -91,7 +109,7 @@ export default function WelcomePage() {
         eat out — set to how careful you need to be.
       </p>
 
-      <AppStoreBadge height={56} className="mt-7" />
+      <AppStoreBadge height={56} className="mt-7" pageType="home" slug="welcome" />
       <p className="mt-2 text-sm text-gray-500">
         Free on iPhone · Premium includes a 7-day free trial
       </p>
@@ -163,7 +181,7 @@ export default function WelcomePage() {
 
       <div className="card mt-12 p-5 text-center">
         <p className="font-semibold text-grain-900">Ready to try it?</p>
-        <AppStoreBadge height={48} className="mt-3" />
+        <AppStoreBadge height={48} className="mt-3" pageType="home" slug="welcome" />
         <p className="mt-3 text-sm text-gray-500">
           No iPhone?{" "}
           <a href="/?app=1" className="underline">

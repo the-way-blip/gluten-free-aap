@@ -18,7 +18,7 @@ function campaignToken(value: string): string {
 
 /**
  * App Store link with Apple campaign parameters.
- * `pt` is the page type (holiday, eat, gf, …) and `ct` is the slug.
+ * `pt` is the page type (holiday, eat, gf, home, …) and `ct` is the slug.
  * `mt=8` marks an iOS app. The listing still opens if Apple ignores a token.
  */
 export function appStoreCampaignUrl(pageType: string, slug?: string): string {

@@ -38,7 +38,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     ],
     orderingTips: [
       "Say 'Protein Style' for a lettuce-wrapped burger.",
-      "Fries here are genuinely safe — dedicated oil, no breaded items.",
+      "Fries are cooked in a dedicated fryer with nothing breaded. Still mention celiac so they change gloves.",
       "Mention the allergy so they change gloves.",
     ],
   },
@@ -367,21 +367,41 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     segment: "fast-casual",
     category: "Mexican",
     baseGrade: "A",
-    dedicatedFryer: true,
+    // Chipotle's allergen page does not say whether chips use a dedicated fryer.
+    dedicatedFryer: false,
+    fryer: "unknown",
     crossContaminationProtocol: true,
     hasGfMenu: true,
+    verified: "2026-12-03",
+    updated: "2026-12-03",
+    sources: [
+      { label: "Chipotle allergen guide", url: "https://www.chipotle.com/allergens" },
+    ],
     summary:
-      "One of the safest fast options. No fryer at all, and staff change gloves on request. Everything except the flour tortilla is gluten-free.",
+      "Chipotle says to skip the flour tortillas if you avoid gluten, and to ask for a glove change if you are highly sensitive. Corn tortillas, chips, and corn salsa may have trace gluten from grains mixing in the field, and foods can touch during prep. The allergen page does not say how the chips are fried.",
     menu: [
-      { name: "Burrito bowl", status: "naturally-gf", note: "Skip the flour tortilla." },
-      { name: "Corn tortillas / tacos", status: "naturally-gf" },
-      { name: "All meats, rice, beans, salsas, guac", status: "naturally-gf" },
-      { name: "Flour tortilla / quesadilla", status: "risky" },
+      {
+        name: "Burrito bowl (no flour tortilla)",
+        status: "gf-modifiable",
+        note: "Not a flour tortilla. Foods can still touch during prep.",
+      },
+      {
+        name: "Corn tortillas, chips, and corn salsa",
+        status: "risky",
+        note: "Chipotle warns these may contain trace gluten from field co-mingling.",
+      },
+      {
+        name: "Meats, rice, beans, guacamole",
+        status: "gf-modifiable",
+        note: "Not marked as gluten on the allergen chart. Ask about prep contact.",
+      },
+      { name: "Flour tortilla / quesadilla", status: "risky", note: "Flour tortillas contain wheat." },
     ],
     orderingTips: [
-      "Ask for a fresh-gloves change before they build your bowl.",
-      "Order a bowl, not a burrito — chips are gluten-free too.",
-      "If the line looks messy, ask them to grab from the back.",
+      "Ask for a glove change at the start of the order if you are highly sensitive.",
+      "Skip the flour tortilla.",
+      "Treat corn tortillas, chips, and corn salsa as a trace-gluten risk. Chipotle says so on its allergen page.",
+      "Don't assume the chips are fried apart from other food. The allergen page doesn't say.",
     ],
   },
   {
@@ -395,7 +415,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     crossContaminationProtocol: true,
     hasGfMenu: true,
     summary:
-      "Very similar to Chipotle: no fryer, an allergen guide, and a build-your-own bowl that's almost entirely gluten-free.",
+      "Publishes an allergen guide and a build-your-own bowl. Skip the flour tortilla, and confirm fried items and corn products with staff instead of assuming a fryer-free line.",
     menu: [
       { name: "Build-your-own bowl", status: "naturally-gf" },
       { name: "Corn tortillas", status: "naturally-gf" },
@@ -418,7 +438,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     crossContaminationProtocol: true,
     hasGfMenu: true,
     summary:
-      "Build-your-own bowls with no fryer and an allergen guide. Skip the flour tortilla and most everything else is gluten-free.",
+      "Build-your-own bowls with an allergen guide. Skip the flour tortilla, and ask about fried food instead of assuming there is no fryer.",
     menu: [
       { name: "Burrito bowl", status: "naturally-gf" },
       { name: "Meats, rice, beans, salsas, queso", status: "naturally-gf" },
@@ -440,7 +460,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     crossContaminationProtocol: true,
     hasGfMenu: true,
     summary:
-      "Mediterranean bowls are largely naturally gluten-free — only the pita and a couple of dressings contain gluten. No fryer on the line.",
+      "Mediterranean bowls are largely naturally gluten-free — only the pita and a couple of dressings contain gluten. Confirm fried items locally; this guide doesn't document a fryer.",
     menu: [
       { name: "Grain or salad bowl", status: "naturally-gf", note: "Skip the pita." },
       { name: "Proteins, dips, veggies", status: "naturally-gf" },
@@ -462,7 +482,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     crossContaminationProtocol: true,
     hasGfMenu: true,
     summary:
-      "Salad and warm bowls with clear allergen labeling and no fryer. Most ingredients are naturally gluten-free; a few dressings and crispy toppings aren't.",
+      "Salad and warm bowls with clear allergen labeling. Most ingredients are naturally gluten-free; a few dressings and crispy toppings aren't. Ask before you assume a fryer-free kitchen.",
     menu: [
       { name: "Custom salad / warm bowl", status: "naturally-gf" },
       { name: "Proteins, grains, veggies", status: "naturally-gf" },
@@ -553,7 +573,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     crossContaminationProtocol: false,
     hasGfMenu: false,
     summary:
-      "The 'Unwich' wraps any sub in lettuce instead of bread. No fryer, but the shop is full of bread flour, so cross-contact is possible.",
+      "The 'Unwich' wraps any sub in lettuce instead of bread. The shop is full of bread flour, so cross-contact is possible.",
     menu: [
       { name: "Unwich (lettuce-wrapped)", status: "gf-modifiable" },
       { name: "Meats, cheese, veggies", status: "naturally-gf" },
@@ -643,7 +663,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     crossContaminationProtocol: true,
     hasGfMenu: true,
     summary:
-      "Offers gluten-free fusilli and naturally GF rice noodles, cooked in separate water on request. Has an allergen process and no fryer.",
+      "Offers gluten-free fusilli and naturally GF rice noodles, cooked in separate water on request. Has an allergen process. Confirm whether anything is fried.",
     menu: [
       { name: "Gluten-free fusilli dishes", status: "gf-menu-item" },
       { name: "Rice-noodle dishes (e.g. Pad Thai)", status: "gf-modifiable" },
@@ -1268,7 +1288,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     crossContaminationProtocol: true,
     hasGfMenu: true,
     summary:
-      "Roughly 90% naturally gluten-free: the fire-roasted churrasco meats, the Market Table salad bar, and the tapioca-flour cheese bread are all GF by ingredient. One of the safest chain options for GF diners.",
+      "The churrasco meats, Market Table, and tapioca cheese bread are gluten-free by ingredient. Confirm sides and the salad bar with staff.",
     menu: [
       { name: "Churrasco meats (picanha, filet, lamb)", status: "naturally-gf" },
       { name: "Pão de queijo (cheese bread)", status: "naturally-gf", note: "Made with tapioca flour." },
@@ -1366,7 +1386,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     crossContaminationProtocol: true,
     hasGfMenu: true,
     summary:
-      "A daily gluten-sensitive menu and — notably — no fryer in the kitchen, eliminating shared-oil risk. Steaks, no-bun burgers, lettuce-wrap tacos, seafood, salads, separately-prepared GF pita, and GF desserts.",
+      "A daily gluten-sensitive menu, with steaks, no-bun burgers, lettuce-wrap tacos, seafood, salads, separately-prepared GF pita, and GF desserts. Ask about fried food rather than assuming the kitchen has no fryer.",
     menu: [
       { name: "Wood-grilled steaks & seafood", status: "gf-menu-item" },
       { name: "GF pita bread", status: "gf-menu-item", note: "Prepared in a separate space." },
@@ -1376,7 +1396,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     ],
     orderingTips: [
       "Ask for the gluten-sensitive specialty menu.",
-      "No fryer in-house, so no shared-oil concern.",
+      "Ask whether anything is fried before you rule out shared oil.",
       "Request the separately-prepared GF pita.",
     ],
   },
@@ -1805,7 +1825,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     crossContaminationProtocol: false,
     hasGfMenu: true,
     summary:
-      "An interactive online allergen filter surfaces many naturally-GF items — grilled steaks, salmon, chicken, steamed veggies, baked potatoes, salad bar — plus an optional GF bun. Signature biscuits aren't modifiable and cross-contact risk is high.",
+      "An allergen filter lists grilled meats, vegetables, potatoes, and an optional gluten-free bun. Biscuits aren't modifiable, and cross-contact risk is high.",
     menu: [
       { name: "Grilled steak / salmon / chicken", status: "gf-modifiable" },
       { name: "Salad bar (no croutons)", status: "gf-modifiable" },

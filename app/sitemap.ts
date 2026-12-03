@@ -9,41 +9,33 @@ import { LEARN_GUIDES } from "@/lib/learn-content";
 import { learnSlug } from "@/lib/learn-pages";
 import { HOLIDAY_RECIPES } from "@/lib/holiday-recipes";
 
+/**
+ * Sitemap entries. `lastmod` is included only when that page's data has a real
+ * content-updated date. A single build timestamp on every URL is not a date.
+ */
+function entry(url: string, updated?: string): MetadataRoute.Sitemap[number] {
+  return updated ? { url, lastModified: updated } : { url };
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
   const entries: MetadataRoute.Sitemap = [
-    { url: SITE, lastModified: now },
-    { url: `${SITE}/download`, lastModified: now },
-    { url: `${SITE}/eat`, lastModified: now },
-    { url: `${SITE}/gf`, lastModified: now },
-    { url: `${SITE}/learn`, lastModified: now },
-    { url: `${SITE}/learn/make-any-recipe-gluten-free`, lastModified: now },
-    ...LEARN_GUIDES.map((g) => ({ url: `${SITE}/learn/${learnSlug(g)}`, lastModified: now })),
-    { url: `${SITE}/gluten-free-fast-food`, lastModified: now },
-    { url: `${SITE}/gluten-free-brands`, lastModified: now },
-    ...BRAND_CATEGORIES.map((c) => ({
-      url: `${SITE}/gluten-free-brands/${brandCategorySlug(c)}`,
-      lastModified: now,
-    })),
-    { url: `${SITE}/gluten-free-recipes`, lastModified: now },
-    { url: `${SITE}/holiday`, lastModified: now },
-    ...HOLIDAY_RECIPES.map((r) => ({
-      url: `${SITE}/holiday/${r.slug}`,
-      lastModified: now,
-    })),
-    ...PUBLIC_RECIPES.map((r) => ({
-      url: `${SITE}/gluten-free-recipes/${recipeSlug(r)}`,
-      lastModified: now,
-    })),
-    ...SEED_RESTAURANTS.map((r) => ({
-      url: `${SITE}/eat/${slugify(r.name)}`,
-      lastModified: now,
-    })),
-    ...GLUTEN_TERMS.map((t) => ({
-      url: `${SITE}/gf/${slugify(t.term)}`,
-      lastModified: now,
-    })),
+    entry(SITE),
+    entry(`${SITE}/download`),
+    entry(`${SITE}/eat`),
+    entry(`${SITE}/gf`),
+    entry(`${SITE}/learn`),
+    entry(`${SITE}/learn/make-any-recipe-gluten-free`),
+    ...LEARN_GUIDES.map((g) => entry(`${SITE}/learn/${learnSlug(g)}`)),
+    entry(`${SITE}/gluten-free-fast-food`),
+    entry(`${SITE}/gluten-free-brands`),
+    ...BRAND_CATEGORIES.map((c) => entry(`${SITE}/gluten-free-brands/${brandCategorySlug(c)}`)),
+    entry(`${SITE}/gluten-free-recipes`),
+    entry(`${SITE}/holiday`),
+    ...HOLIDAY_RECIPES.map((r) => entry(`${SITE}/holiday/${r.slug}`)),
+    ...PUBLIC_RECIPES.map((r) => entry(`${SITE}/gluten-free-recipes/${recipeSlug(r)}`)),
+    ...SEED_RESTAURANTS.map((r) => entry(`${SITE}/eat/${slugify(r.name)}`, r.updated)),
+    ...GLUTEN_TERMS.map((t) => entry(`${SITE}/gf/${slugify(t.term)}`)),
   ];
-  // Some ingredient terms share a slug; list each URL once.
+  // Ingredient terms and guides can share a slug. List each URL once.
   return entries.filter((e, i, all) => all.findIndex((o) => o.url === e.url) === i);
 }

@@ -2,11 +2,18 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SEED_RESTAURANTS } from "@/lib/seed-restaurants";
-import { slugify, SITE, DOWNLOAD_PATH, clip, breadcrumbLd, faqLd, STRICT_CELIAC } from "@/lib/seo";
+import { slugify, SITE, breadcrumbLd, faqLd, articleLd, STRICT_CELIAC, socialMeta, questionTitle, metaDescription } from "@/lib/seo";
+import { GuideCta } from "@/components/GuideCta";
+import { GuideFreshness } from "@/components/GuideFreshness";
 import { gradeFor, GRADE_LABELS } from "@/lib/grading";
 import type { Restaurant } from "@/lib/types";
 
-/** Public, server-rendered SEO guide for one restaurant chain. */
+/**
+ * Public, server-rendered SEO guide for one restaurant chain.
+ * Unknown slugs 404 at the route (dynamicParams off). On-demand rendering
+ * was caching notFound() as HTTP 200.
+ */
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return SEED_RESTAURANTS.map((r) => ({ slug: slugify(r.name) }));
@@ -21,9 +28,28 @@ function fryerAnswer(r: Restaurant): string {
     return `${r.name} doesn't use a deep fryer, so there's no shared-fryer risk.`;
   if (r.fryer === "dedicated")
     return `No. ${r.name} cooks fries in a dedicated fryer, so they don't share oil with breaded food. Confirm at your location, since practices can vary.`;
+  if (r.fryer === "unknown")
+    return `${r.name}'s own allergen information doesn't say how fried food is cooked, so treat the fryer as unconfirmed and ask before you order it.`;
   if (r.dedicatedFryer)
     return `There's no shared-fryer risk at ${r.name}.`;
   return `Yes. Fried food at ${r.name} shares oil with breaded items, so fried foods aren't safe for celiac even when the item itself has no gluten.`;
+}
+
+function fryerChip(r: Restaurant): { label: string; cls: string } {
+  if (r.fryer === "unknown") return { label: "Fryer not confirmed", cls: "bg-grain-100 text-grain-800" };
+  if (r.fryer === "none") return { label: "No fryer", cls: "bg-leaf-50 text-leaf-700" };
+  if (r.fryer === "dedicated" || r.dedicatedFryer)
+    return { label: "Dedicated fryer", cls: "bg-leaf-50 text-leaf-700" };
+  return { label: "Shared fryer — caution", cls: "bg-clay-100 text-clay-800" };
+}
+
+function descriptionFor(r: Restaurant): string {
+  return (
+    metaDescription(r.summary) ||
+    metaDescription(
+      `What to order gluten-free at ${r.name}. Confirm the menu and the kitchen with staff before you go.`
+    )
+  );
 }
 
 function faqsFor(r: Restaurant) {
@@ -43,27 +69,17 @@ function faqsFor(r: Restaurant) {
   ];
 }
 
-function titleFor(name: string): string {
-  const t = `Is ${name} Gluten-Free? Celiac Ordering Guide`;
-  return t.length + 7 <= 60 ? `${t} | Sift` : t;
-}
-
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const r = find(params.slug);
   if (!r) return {};
   const url = `${SITE}/eat/${params.slug}`;
+  const title = questionTitle(r.name);
+  const description = descriptionFor(r);
   return {
-    title: titleFor(r.name),
-    description: clip(`${r.summary} What to order, shared-fryer info and celiac tips.`),
+    title,
+    description,
     alternates: { canonical: url },
-    openGraph: {
-      title: `Is ${r.name} gluten-free?`,
-      description: clip(r.summary),
-      url,
-      siteName: "Sift",
-      type: "article",
-      images: ["/ad/sift-ad-import.png"],
-    },
+    ...socialMeta(title, description, url),
   };
 }
 
@@ -79,14 +95,23 @@ export default function EatPage({ params }: { params: { slug: string } }) {
   if (!r) notFound();
   const faqs = faqsFor(r);
   const strict = gradeFor(r, STRICT_CELIAC);
+  const fryer = fryerChip(r);
+  const description = descriptionFor(r);
   const related = SEED_RESTAURANTS.filter(
     (o) => o.category === r.category && o.id !== r.id
   ).slice(0, 6);
+  const path = `/eat/${params.slug}`;
   const ld = [
     breadcrumbLd([
       { name: "Restaurant guides", path: "/eat" },
-      { name: r.name, path: `/eat/${params.slug}` },
+      { name: r.name, path },
     ]),
+    articleLd({
+      headline: `Is ${r.name} gluten-free?`,
+      description,
+      path,
+      dateModified: r.verified,
+    }),
     faqLd(faqs),
   ];
 
@@ -105,13 +130,19 @@ export default function EatPage({ params }: { params: { slug: string } }) {
       <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
         <span className="chip bg-leaf-50 text-leaf-700">Best-case grade: {r.baseGrade}</span>
         <span className="chip bg-grain-100 text-grain-800">Strict celiac grade: {strict.letter}</span>
-        <span className={`chip ${r.dedicatedFryer ? "bg-leaf-50 text-leaf-700" : "bg-clay-100 text-clay-800"}`}>
-          {r.fryer === "none" ? "No fryer" : r.dedicatedFryer ? "Dedicated fryer" : "Shared fryer — caution"}
-        </span>
+        <span className={`chip ${fryer.cls}`}>{fryer.label}</span>
         {r.hasGfMenu && <span className="chip bg-grain-100 text-grain-800">Has a GF menu</span>}
       </div>
 
       <p className="mt-4 leading-relaxed text-gray-700">{r.summary}</p>
+      <GuideFreshness verified={r.verified} sources={r.sources} />
+
+      <GuideCta
+        placement="top"
+        pageType="eat"
+        slug={params.slug}
+        text={`This is the best-case grade. Sift re-grades ${r.name} for your strictness level — shared fryers, oats, traces and all.`}
+      />
 
       <h2 className="font-display mt-8 text-xl font-semibold text-grain-900">
         What&apos;s safe to order at {r.name}
@@ -156,15 +187,11 @@ export default function EatPage({ params }: { params: { slug: string } }) {
         ))}
       </dl>
 
-      <div className="card mt-10 p-5 text-center">
-        <p className="font-semibold text-grain-900">
-          The best-case grade assumes a relaxed eater. Strict celiac? Sift re-grades every
-          restaurant for <em>your</em> level — shared fryers, oats, traces and all.
-        </p>
-        <a href={DOWNLOAD_PATH} className="btn-primary mt-3 inline-flex">
-          Get Sift free for iPhone
-        </a>
-      </div>
+      <GuideCta
+        pageType="eat"
+        slug={params.slug}
+        text="The best-case grade assumes a relaxed eater. Strict celiac? Sift re-grades every restaurant for your level — shared fryers, oats, traces and all."
+      />
 
       {related.length > 0 && (
         <section className="mt-8">
