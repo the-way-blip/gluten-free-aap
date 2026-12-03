@@ -119,6 +119,11 @@ export default function WelcomePage() {
         <h2 className="font-display text-2xl font-semibold text-grain-900">Free guides</h2>
         <ul className="mt-3 space-y-2">
           <li>
+            <Link href="/holiday" className="font-semibold text-leaf-700 underline">
+              Gluten-free holiday recipes (Christmas cookies, pies, stuffing)
+            </Link>
+          </li>
+          <li>
             <Link href="/eat" className="font-semibold text-leaf-700 underline">
               Gluten-free restaurant guides (80+ chains)
             </Link>

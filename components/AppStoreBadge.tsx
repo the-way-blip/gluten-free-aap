@@ -1,6 +1,9 @@
 "use client";
 
 import { trackPixel } from "@/components/MetaPixel";
+import { APP_STORE_URL, appStoreCampaignUrl } from "@/lib/app-store";
+
+export { APP_STORE_URL };
 
 /**
  * Official-style "Download on the App Store" badge, rendered as inline SVG so it
@@ -12,25 +15,35 @@ import { trackPixel } from "@/components/MetaPixel";
  * wordmark), keep clear space around it, and don't make it smaller than ~40px tall.
  */
 
-export const APP_STORE_URL =
-  "https://apps.apple.com/us/app/sift-gluten-free-made-easy/id6775724538";
-
 export function AppStoreBadge({
   className = "",
   height = 44,
+  pageType,
+  slug,
+  onLead,
 }: {
   className?: string;
   height?: number;
+  /** Page type for the App Store campaign token (`pt`), e.g. "holiday". */
+  pageType?: string;
+  /** Page slug for the campaign token (`ct`). Defaults to the page type. */
+  slug?: string;
+  /** Extra click hook. The Lead event still fires. */
+  onLead?: () => void;
 }) {
   // Official badge aspect ratio is ~120 x 40 (3:1).
   const width = Math.round((height * 120) / 40);
+  const href = pageType ? appStoreCampaignUrl(pageType, slug) : APP_STORE_URL;
   return (
     <a
-      href={APP_STORE_URL}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Download Sift on the App Store"
-      onClick={() => trackPixel("Lead")}
+      onClick={() => {
+        trackPixel("Lead");
+        onLead?.();
+      }}
       className={`inline-block ${className}`}
     >
       <svg

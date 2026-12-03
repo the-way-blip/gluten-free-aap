@@ -7,6 +7,7 @@ import { brandCategorySlug } from "@/lib/brand-pages";
 import { PUBLIC_RECIPES, recipeSlug } from "@/lib/recipe-pages";
 import { LEARN_GUIDES } from "@/lib/learn-content";
 import { learnSlug } from "@/lib/learn-pages";
+import { HOLIDAY_RECIPES } from "@/lib/holiday-recipes";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -25,6 +26,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
     })),
     { url: `${SITE}/gluten-free-recipes`, lastModified: now },
+    { url: `${SITE}/holiday`, lastModified: now },
+    ...HOLIDAY_RECIPES.map((r) => ({
+      url: `${SITE}/holiday/${r.slug}`,
+      lastModified: now,
+    })),
     ...PUBLIC_RECIPES.map((r) => ({
       url: `${SITE}/gluten-free-recipes/${recipeSlug(r)}`,
       lastModified: now,

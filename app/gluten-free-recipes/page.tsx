@@ -28,6 +28,11 @@ export default function RecipesIndexPage() {
         {PUBLIC_RECIPES.length} recipes that are gluten-free as written, with a
         note on each one about which labels to check.
       </p>
+      <p className="mt-3">
+        <Link href="/holiday" className="font-semibold text-leaf-700 underline">
+          Gluten-free holiday recipes for Christmas
+        </Link>
+      </p>
       {[...byCuisine.entries()].map(([c, list]) => (
         <section key={c} className="mt-8">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-400">

@@ -15,13 +15,22 @@ export const META_PIXEL_ID = "3564612140355598";
  * Optional params carry conversion value/metadata (e.g. { value, currency,
  * content_name }) so events like StartTrial/Subscribe report revenue to Meta.
  */
+function fbq(...args: unknown[]) {
+  (window as unknown as { fbq?: (...a: unknown[]) => void }).fbq?.(...args);
+}
+
 export function trackPixel(event: string, params?: Record<string, unknown>) {
   try {
-    (window as unknown as { fbq?: (...a: unknown[]) => void }).fbq?.(
-      "track",
-      event,
-      params,
-    );
+    fbq("track", event, params);
+  } catch {
+    /* ignore */
+  }
+}
+
+/** Custom event (fbq trackCustom). No-op when the pixel has not loaded. */
+export function trackCustom(event: string, params?: Record<string, unknown>) {
+  try {
+    fbq("trackCustom", event, params);
   } catch {
     /* ignore */
   }
