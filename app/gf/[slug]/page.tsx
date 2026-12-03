@@ -2,13 +2,20 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GLUTEN_TERMS, STATUS_META } from "@/lib/gluten-reference";
-import { slugify, SITE, DOWNLOAD_PATH, clip, breadcrumbLd, faqLd } from "@/lib/seo";
+import { slugify, SITE, breadcrumbLd, faqLd, articleLd, socialMeta, questionTitle, metaDescription } from "@/lib/seo";
+import { GuideCta } from "@/components/GuideCta";
+import { GuideFreshness } from "@/components/GuideFreshness";
 import type { GlutenTerm } from "@/lib/gluten-reference";
 
-/** Public, server-rendered SEO page: "Is <ingredient> gluten-free?" */
+/**
+ * Public, server-rendered SEO page: "Is <ingredient> gluten-free?"
+ * Unknown slugs 404 at the route instead of a cached HTTP 200.
+ */
+export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return GLUTEN_TERMS.map((t) => ({ slug: slugify(t.term) }));
+  const slugs = new Set(GLUTEN_TERMS.map((t) => slugify(t.term)));
+  return [...slugs].map((slug) => ({ slug }));
 }
 
 function find(slug: string) {
@@ -46,22 +53,24 @@ function faqsFor(t: GlutenTerm) {
   return faqs;
 }
 
+function descriptionFor(t: GlutenTerm): string {
+  const combined = metaDescription(`${ANSWER[t.status]} ${t.note}`);
+  const note = metaDescription(t.note);
+  if (note.length > combined.length) return note;
+  return combined || ANSWER[t.status];
+}
+
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const t = find(params.slug);
   if (!t) return {};
   const url = `${SITE}/gf/${params.slug}`;
+  const title = questionTitle(t.term);
+  const description = descriptionFor(t);
   return {
-    title: `Is ${t.term} Gluten-Free? | Sift`,
-    description: clip(`${ANSWER[t.status]} ${t.note}`),
+    title,
+    description,
     alternates: { canonical: url },
-    openGraph: {
-      title: `Is ${t.term.toLowerCase()} gluten-free?`,
-      description: clip(`${ANSWER[t.status]} ${t.note}`),
-      url,
-      siteName: "Sift",
-      type: "article",
-      images: ["/ad/sift-ad-import.png"],
-    },
+    ...socialMeta(title, description, url),
   };
 }
 
@@ -74,11 +83,19 @@ export default function GfTermPage({ params }: { params: { slug: string } }) {
     (o) => o.status === t.status && o.term !== t.term
   ).slice(0, 6);
   const faqs = faqsFor(t);
+  const description = descriptionFor(t);
+  const path = `/gf/${params.slug}`;
   const ld = [
     breadcrumbLd([
       { name: "Ingredient guide", path: "/gf" },
-      { name: t.term, path: `/gf/${params.slug}` },
+      { name: t.term, path },
     ]),
+    articleLd({
+      headline: `Is ${t.term.toLowerCase()} gluten-free?`,
+      description,
+      path,
+      dateModified: t.verified,
+    }),
     faqLd(faqs),
   ];
 
@@ -100,6 +117,14 @@ export default function GfTermPage({ params }: { params: { slug: string } }) {
       </div>
       <p className="mt-4 text-lg font-semibold text-grain-900">{ANSWER[t.status]}</p>
       <p className="mt-2 leading-relaxed text-gray-700">{t.note}</p>
+      <GuideFreshness verified={t.verified} sources={t.sources} />
+
+      <GuideCta
+        placement="top"
+        pageType="gf"
+        slug={params.slug}
+        text={`Standing in the aisle? Photograph the label and Sift flags hidden gluten in ${t.term.toLowerCase()} — tuned to how strict you need to be.`}
+      />
       {t.aliases && t.aliases.length > 0 && (
         <p className="mt-3 text-sm text-gray-500">
           Also appears on labels as: {t.aliases.join(", ")}.
@@ -111,15 +136,11 @@ export default function GfTermPage({ params }: { params: { slug: string } }) {
       </h2>
       <p className="mt-2 leading-relaxed text-gray-700">{CELIAC[t.status]}</p>
 
-      <div className="card mt-10 p-5 text-center">
-        <p className="font-semibold text-grain-900">
-          Standing in the aisle? Photograph the ingredient list and Sift flags
-          hidden gluten in seconds — tuned to how strict you need to be.
-        </p>
-        <a href={DOWNLOAD_PATH} className="btn-primary mt-3 inline-flex">
-          Get Sift free for iPhone
-        </a>
-      </div>
+      <GuideCta
+        pageType="gf"
+        slug={params.slug}
+        text="Standing in the aisle? Photograph the ingredient list and Sift flags hidden gluten in seconds — tuned to how strict you need to be."
+      />
 
       {related.length > 0 && (
         <section className="mt-8">

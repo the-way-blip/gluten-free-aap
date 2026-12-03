@@ -1,13 +1,18 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { GLUTEN_TERMS, STATUS_META } from "@/lib/gluten-reference";
-import { slugify, DOWNLOAD_PATH } from "@/lib/seo";
+import { slugify, SITE, socialMeta } from "@/lib/seo";
+import { GuideCta } from "@/components/GuideCta";
+
+const title = "Is It Gluten-Free? 100+ Ingredients Explained | Sift";
+const description =
+  "Quick answers for 100+ ingredients and label terms — soy sauce, malt, maltodextrin, oats, modified food starch and more. Know what contains gluten before you buy.";
 
 export const metadata: Metadata = {
-  title: "Is It Gluten-Free? 100+ Ingredients Explained | Sift",
-  description:
-    "Quick answers for 100+ ingredients and label terms — soy sauce, malt, maltodextrin, oats, modified food starch and more. Know what contains gluten before you buy.",
+  title,
+  description,
   alternates: { canonical: "/gf" },
+  ...socialMeta(title, description, `${SITE}/gf`, "website"),
 };
 
 export default function GfIndexPage() {
@@ -23,6 +28,12 @@ export default function GfIndexPage() {
         Plain-English answers for {GLUTEN_TERMS.length}+ ingredients and label
         terms. Always verify the actual label — formulations vary by brand.
       </p>
+      <GuideCta
+        placement="top"
+        pageType="gf"
+        slug="index"
+        text="Photograph any ingredient list and Sift flags hidden gluten for your strictness level."
+      />
       <p className="mt-3">
         <Link href="/gluten-free-brands" className="font-semibold text-leaf-700 underline">
           Best gluten-free brands to buy
@@ -38,14 +49,11 @@ export default function GfIndexPage() {
           </li>
         ))}
       </ul>
-      <div className="card mt-10 p-5 text-center">
-        <p className="font-semibold text-grain-900">
-          Or just photograph the label — Sift flags hidden gluten in seconds.
-        </p>
-        <a href={DOWNLOAD_PATH} className="btn-primary mt-3 inline-flex">
-          Get Sift free for iPhone
-        </a>
-      </div>
+      <GuideCta
+        pageType="gf"
+        slug="index"
+        text="Or just photograph the label — Sift flags hidden gluten in seconds."
+      />
     </main>
   );
 }

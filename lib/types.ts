@@ -208,6 +208,12 @@ export interface MenuItem {
   note?: string;
 }
 
+/** An official page the guide was checked against. Only set when we have the real URL. */
+export interface GuideSource {
+  label: string;
+  url: string;
+}
+
 /** Coarse dining type, used for filtering. */
 export type RestaurantSegment =
   | "fast-food"
@@ -230,10 +236,17 @@ export interface Restaurant {
   dedicatedFryer: boolean;
   /**
    * Optional, more precise fryer status for accurate wording:
-   * "dedicated" = fries in a separate GF fryer; "none" = no deep fryer at all.
+   * "dedicated" = fries in a separate GF fryer; "none" = no deep fryer at all;
+   * "unknown" = the chain's own info doesn't say, so don't claim either way.
    * Omit when it's a normal shared fryer.
    */
-  fryer?: "dedicated" | "none";
+  fryer?: "dedicated" | "none" | "unknown";
+  /** Official allergen or nutrition pages. Omit when we don't have one. */
+  sources?: GuideSource[];
+  /** ISO date (YYYY-MM-DD) this guide was checked against `sources`. */
+  verified?: string;
+  /** ISO date the guide copy was actually updated. Used as sitemap lastmod. */
+  updated?: string;
   /** True if kitchen has documented cross-contamination protocols. */
   crossContaminationProtocol: boolean;
   hasGfMenu: boolean;

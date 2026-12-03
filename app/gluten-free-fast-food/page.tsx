@@ -87,7 +87,9 @@ export default function FastFoodPage() {
             </div>
             <p className="mt-1 text-sm text-gray-600">{r.summary}</p>
             <p className="mt-1 text-xs text-gray-500">
-              {r.fryer === "none"
+              {r.fryer === "unknown"
+                ? "Fryer not confirmed"
+                : r.fryer === "none"
                 ? "No fryer"
                 : r.dedicatedFryer
                 ? "Dedicated fryer"
@@ -107,7 +109,7 @@ export default function FastFoodPage() {
             <Link href={`/eat/${slugify(r.name)}`} className="text-leaf-700 underline">
               {r.name}
             </Link>{" "}
-            ({r.fryer === "none" ? "no fryer" : "dedicated fryer"})
+            ({r.fryer === "none" ? "no fryer" : r.fryer === "unknown" ? "fryer not confirmed" : "dedicated fryer"})
           </li>
         ))}
       </ul>

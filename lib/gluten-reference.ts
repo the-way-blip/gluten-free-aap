@@ -13,6 +13,10 @@ export interface GlutenTerm {
   note: string;
   /** Searchable aliases / related words. */
   aliases?: string[];
+  /** Official references. Omit when we don't have one. */
+  sources?: { label: string; url: string }[];
+  /** ISO date (YYYY-MM-DD) this entry was checked against `sources`. */
+  verified?: string;
 }
 
 export const STATUS_META: Record<

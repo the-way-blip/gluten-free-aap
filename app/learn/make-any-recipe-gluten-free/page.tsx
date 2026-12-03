@@ -1,15 +1,20 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { COMMON_SWAPS, HARD_TO_CONVERT } from "@/lib/swaps";
-import { slugify, breadcrumbLd, faqLd } from "@/lib/seo";
+import { SITE, slugify, breadcrumbLd, faqLd, socialMeta } from "@/lib/seo";
 import { GLUTEN_TERMS } from "@/lib/gluten-reference";
 import { GuideCta, JsonLd } from "@/components/GuideCta";
 
+const title = "How to Make Any Recipe Gluten-Free (Swap Chart) | Sift";
+const description =
+  "A swap chart for turning any recipe gluten-free: flour, soy sauce, pasta, breadcrumbs, beer, and the dishes that don't convert.";
+const url = `${SITE}/learn/make-any-recipe-gluten-free`;
+
 export const metadata: Metadata = {
-  title: "How to Make Any Recipe Gluten-Free (Swap Chart) | Sift",
-  description:
-    "A simple swap chart for turning any recipe gluten-free: flour, soy sauce, pasta, breadcrumbs, thickeners, beer and more, plus the dishes that don't convert.",
-  alternates: { canonical: "/learn/make-any-recipe-gluten-free" },
+  title,
+  description,
+  alternates: { canonical: url },
+  ...socialMeta(title, description, url),
 };
 
 const STEPS = [

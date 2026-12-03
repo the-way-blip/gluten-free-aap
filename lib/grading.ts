@@ -42,6 +42,8 @@ export function gradeFor(
     reasons.push("Fries in a dedicated gluten-free fryer.");
   } else if (restaurant.fryer === "none") {
     reasons.push("No deep fryer here — no shared-fryer risk.");
+  } else if (restaurant.fryer === "unknown") {
+    reasons.push("The chain's allergen info doesn't say how fried food is cooked.");
   } else if (!restaurant.dedicatedFryer && !cc.sharedFryer) {
     idx += 2;
     reasons.push("Shared fryer here — a real risk for you.");

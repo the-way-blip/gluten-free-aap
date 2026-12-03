@@ -1,5 +1,6 @@
 /** Shared helpers for the public SEO guide pages (server-side). */
 
+import type { Metadata } from "next";
 import type { GFProfile } from "./types";
 
 export function slugify(s: string): string {
@@ -14,6 +15,75 @@ export function slugify(s: string): string {
 export const SITE = "https://eatsift.app";
 
 export const DOWNLOAD_PATH = "/download?utm_source=seo&utm_medium=guide";
+
+const SHARE_IMAGE = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: "Sift — Gluten-free, made easy. Recipes, restaurants, and label checks.",
+};
+
+/** Open Graph and Twitter titles (and descriptions) kept identical. */
+export function socialMeta(
+  title: string,
+  description: string,
+  url: string,
+  type: "website" | "article" = "article",
+): Pick<Metadata, "openGraph" | "twitter"> {
+  return {
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: "Sift",
+      type,
+      // Setting openGraph on a page replaces the root image, so point at the
+      // generated 1200×630 share card explicitly.
+      images: [SHARE_IMAGE],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
+  };
+}
+
+/**
+ * SERP title. Keeps "Is {name} Gluten-Free?" at the front and stays within
+ * about 60 characters, adding "| Sift" only when it still fits.
+ */
+export function questionTitle(name: string): string {
+  const branded = `Is ${name} Gluten-Free? | Sift`;
+  if (branded.length <= 60) return branded;
+  const plain = `Is ${name} Gluten-Free?`;
+  if (plain.length <= 60) return plain;
+  const prefix = "Is ";
+  const suffix = " Gluten-Free?";
+  const room = 60 - prefix.length - suffix.length;
+  const cut = name.slice(0, room).replace(/\s+\S*$/, "").trim();
+  return `${prefix}${cut || name.slice(0, room)}${suffix}`;
+}
+
+/**
+ * Meta description made of complete sentences, at most `max` characters.
+ * Never ends on a cut-off ellipsis. Returns "" when nothing complete fits.
+ */
+export function metaDescription(text: string, max = 155): string {
+  let t = text.replace(/\s+/g, " ").trim();
+  if (!t) return "";
+  if (!/[.!?]$/.test(t) && t.length + 1 <= max) t += ".";
+  const parts = t.match(/[^.!?]+[.!?]+/g);
+  if (!parts) return t.length <= max ? t : "";
+  let out = "";
+  for (const part of parts) {
+    const sentence = part.trim();
+    const next = out ? `${out} ${sentence}` : sentence;
+    if (next.length <= max) out = next;
+    else break;
+  }
+  return out;
+}
 
 /** Trim to <= max chars on a word boundary (for meta descriptions). */
 export function clip(s: string, max = 155): string {
@@ -35,6 +105,25 @@ export function breadcrumbLd(items: { name: string; path: string }[]) {
       name: it.name,
       item: `${SITE}${it.path}`,
     })),
+  };
+}
+
+export function articleLd(opts: {
+  headline: string;
+  description: string;
+  path: string;
+  /** ISO date, included only when the page actually has one. */
+  dateModified?: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: opts.headline,
+    description: opts.description,
+    mainEntityOfPage: `${SITE}${opts.path}`,
+    author: { "@type": "Organization", name: "Sift" },
+    publisher: { "@type": "Organization", name: "Sift" },
+    ...(opts.dateModified ? { dateModified: opts.dateModified } : {}),
   };
 }
 

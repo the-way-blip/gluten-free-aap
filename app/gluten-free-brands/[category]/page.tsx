@@ -7,6 +7,7 @@ import { SITE, clip, breadcrumbLd, faqLd } from "@/lib/seo";
 import { GuideCta, JsonLd } from "@/components/GuideCta";
 
 /** Public SEO page: best gluten-free brands in one grocery category. */
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return BRAND_CATEGORIES.map((c) => ({ category: brandCategorySlug(c) }));

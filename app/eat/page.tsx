@@ -1,13 +1,18 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { SEED_RESTAURANTS } from "@/lib/seed-restaurants";
-import { slugify, DOWNLOAD_PATH } from "@/lib/seo";
+import { slugify, SITE, socialMeta } from "@/lib/seo";
+import { GuideCta } from "@/components/GuideCta";
+
+const title = "Gluten-Free Restaurant Guides — What's Safe to Order | Sift";
+const description =
+  "Gluten-free guides for 80+ US restaurant chains: what's naturally gluten-free, what to modify, shared-fryer risks, and how to order safely with celiac.";
 
 export const metadata: Metadata = {
-  title: "Gluten-Free Restaurant Guides — What's Safe to Order | Sift",
-  description:
-    "Gluten-free guides for 80+ US restaurant chains: what's naturally gluten-free, what to modify, shared-fryer risks, and how to order safely with celiac.",
+  title,
+  description,
   alternates: { canonical: "/eat" },
+  ...socialMeta(title, description, `${SITE}/eat`, "website"),
 };
 
 export default function EatIndexPage() {
@@ -27,6 +32,12 @@ export default function EatIndexPage() {
         shared-fryer risks and celiac-level ordering tips. Guidance, not medical
         advice; menus vary by location, so always confirm with staff.
       </p>
+      <GuideCta
+        placement="top"
+        pageType="eat"
+        slug="index"
+        text="Sift re-grades every restaurant for your strictness level — shared fryers, oats, traces and all."
+      />
       <p className="mt-3">
         <Link href="/gluten-free-fast-food" className="font-semibold text-leaf-700 underline">
           See fast food chains ranked for celiac
@@ -46,14 +57,11 @@ export default function EatIndexPage() {
           </ul>
         </section>
       ))}
-      <div className="card mt-10 p-5 text-center">
-        <p className="font-semibold text-grain-900">
-          Get grades personalized to how careful you need to be
-        </p>
-        <a href={DOWNLOAD_PATH} className="btn-primary mt-3 inline-flex">
-          Get Sift free for iPhone
-        </a>
-      </div>
+      <GuideCta
+        pageType="eat"
+        slug="index"
+        text="Get grades personalized to how careful you need to be."
+      />
     </main>
   );
 }

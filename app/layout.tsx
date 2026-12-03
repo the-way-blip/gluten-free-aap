@@ -12,23 +12,33 @@ import { NotificationScheduler } from "@/components/NotificationScheduler";
 import { MetaPixel } from "@/components/MetaPixel";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { DeepLinks } from "@/components/DeepLinks";
+import { ReviewPrompt } from "@/components/ReviewPrompt";
+import { APP_STORE_ID } from "@/lib/app-store";
+
+const SITE_TITLE = "Sift — Eat gluten-free with ease";
+const SITE_DESCRIPTION =
+  "Personalized gluten-free recipes, pantry-based meal ideas, smart shopping lists, and restaurant ordering guides tailored to how strict you need to be.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://eatsift.app"),
-  title: "Sift — Eat gluten-free with ease",
-  description:
-    "Personalized gluten-free recipes, pantry-based meal ideas, smart shopping lists, and restaurant ordering guides tailored to how strict you need to be.",
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   manifest: "/manifest.webmanifest",
   applicationName: "Sift",
   openGraph: {
     type: "website",
     siteName: "Sift",
     locale: "en_US",
-    images: ["/ad/sift-ad-import.png"],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
-  twitter: { card: "summary_large_image" },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
   // Safari Smart App Banner: offers the App Store download on iPhone visits.
-  itunes: { appId: "6775724538" },
+  itunes: { appId: APP_STORE_ID },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
@@ -62,6 +72,7 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans antialiased">
+        <ReviewPrompt />
         <MetaPixel />
         <GoogleAnalytics />
         <DeepLinks />
