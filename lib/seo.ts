@@ -1,5 +1,6 @@
 /** Shared helpers for the public SEO guide pages (server-side). */
 
+import type { Metadata } from "next";
 import type { GFProfile } from "./types";
 
 export function slugify(s: string): string {
@@ -14,6 +15,39 @@ export function slugify(s: string): string {
 export const SITE = "https://eatsift.app";
 
 export const DOWNLOAD_PATH = "/download?utm_source=seo&utm_medium=guide";
+
+const SHARE_IMAGE = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: "Sift — Gluten-free, made easy. Recipes, restaurants, and label checks.",
+};
+
+/** Open Graph and Twitter titles (and descriptions) kept identical. */
+export function socialMeta(
+  title: string,
+  description: string,
+  url: string,
+  type: "website" | "article" = "article",
+): Pick<Metadata, "openGraph" | "twitter"> {
+  return {
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: "Sift",
+      type,
+      // Setting openGraph on a page replaces the root image, so point at the
+      // generated 1200×630 share card explicitly.
+      images: [SHARE_IMAGE],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
+  };
+}
 
 /** Trim to <= max chars on a word boundary (for meta descriptions). */
 export function clip(s: string, max = 155): string {

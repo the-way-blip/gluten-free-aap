@@ -2,6 +2,10 @@ import { AppStoreBadge } from "@/components/AppStoreBadge";
 import { Doodle } from "@/components/Doodle";
 import type { Metadata } from "next";
 
+function one(value: string | string[] | undefined): string | undefined {
+  return Array.isArray(value) ? value[0] : value;
+}
+
 export const metadata: Metadata = {
   title: "Get Sift — Gluten-free, made easy",
   description:
@@ -22,7 +26,13 @@ const PERKS = [
  * Store URL, so the "Download" ad points here; this page sends people to the
  * App Store. (No data capture yet — kept intentionally simple.)
  */
-export default function DownloadPage() {
+export default function DownloadPage({
+  searchParams,
+}: {
+  searchParams?: { pt?: string | string[]; ct?: string | string[] };
+}) {
+  const pageType = one(searchParams?.pt) || "download";
+  const slug = one(searchParams?.ct) || pageType;
   return (
     <div className="mx-auto flex min-h-screen max-w-md flex-col items-center px-6 pb-16 pt-12 text-center">
       <div className="flex items-center gap-3">
@@ -52,7 +62,7 @@ export default function DownloadPage() {
         for 7 days — then cancel anytime.
       </div>
 
-      <AppStoreBadge height={56} className="mt-7" />
+      <AppStoreBadge height={56} className="mt-7" pageType={pageType} slug={slug} />
       <p className="mt-2 text-xs text-gray-400">Free on the App Store · iPhone</p>
 
       <ul className="mt-9 w-full space-y-3 text-left">

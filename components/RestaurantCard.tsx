@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { GFProfile, MenuItem, Restaurant } from "@/lib/types";
 import { gradeFor, GRADE_LABELS } from "@/lib/grading";
 import { useSift } from "@/lib/store";
+import { maybeAskReview } from "@/lib/review";
 import { GradeBadge } from "./GradeBadge";
 import { Logo } from "./Logo";
 
@@ -63,11 +64,14 @@ export function RestaurantCard({
       {open && (
         <div className="border-t border-grain-100 px-4 pb-4 pt-3">
           <button
-            onClick={() =>
-              saved
-                ? unsaveRestaurant(restaurant.id)
-                : saveRestaurant(restaurant)
-            }
+            onClick={() => {
+              if (saved) {
+                unsaveRestaurant(restaurant.id);
+              } else {
+                saveRestaurant(restaurant);
+                void maybeAskReview();
+              }
+            }}
             className={`mb-3 flex w-full items-center justify-center gap-2 rounded-xl border py-2 text-sm font-semibold transition active:scale-[.99] ${
               saved
                 ? "border-clay-300 bg-clay-50 text-clay-700"

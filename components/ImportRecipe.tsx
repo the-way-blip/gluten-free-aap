@@ -94,7 +94,12 @@ export function ImportRecipe({
         verdict: (data as ImportResult).verdict,
         source: body.url ? "link" : body.image ? "photo" : "text",
       });
-      void maybeAskReview();
+      // A finished conversion (or an already gluten-free recipe) is a win.
+      // "not_convertible" is not — don't ask for a rating on a dead end.
+      const verdict = (data as ImportResult).verdict;
+      if (verdict === "adapted" || verdict === "gluten_free") {
+        void maybeAskReview();
+      }
       try {
         window.localStorage.setItem(FREE_KEY, "1");
       } catch {

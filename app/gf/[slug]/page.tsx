@@ -2,7 +2,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GLUTEN_TERMS, STATUS_META } from "@/lib/gluten-reference";
-import { slugify, SITE, DOWNLOAD_PATH, clip, breadcrumbLd, faqLd } from "@/lib/seo";
+import { slugify, SITE, clip, breadcrumbLd, faqLd, socialMeta } from "@/lib/seo";
+import { GuideCta } from "@/components/GuideCta";
 import type { GlutenTerm } from "@/lib/gluten-reference";
 
 /** Public, server-rendered SEO page: "Is <ingredient> gluten-free?" */
@@ -50,18 +51,13 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const t = find(params.slug);
   if (!t) return {};
   const url = `${SITE}/gf/${params.slug}`;
+  const title = `Is ${t.term} Gluten-Free? | Sift`;
+  const description = clip(`${ANSWER[t.status]} ${t.note}`);
   return {
-    title: `Is ${t.term} Gluten-Free? | Sift`,
-    description: clip(`${ANSWER[t.status]} ${t.note}`),
+    title,
+    description,
     alternates: { canonical: url },
-    openGraph: {
-      title: `Is ${t.term.toLowerCase()} gluten-free?`,
-      description: clip(`${ANSWER[t.status]} ${t.note}`),
-      url,
-      siteName: "Sift",
-      type: "article",
-      images: ["/ad/sift-ad-import.png"],
-    },
+    ...socialMeta(title, description, url),
   };
 }
 
@@ -100,6 +96,13 @@ export default function GfTermPage({ params }: { params: { slug: string } }) {
       </div>
       <p className="mt-4 text-lg font-semibold text-grain-900">{ANSWER[t.status]}</p>
       <p className="mt-2 leading-relaxed text-gray-700">{t.note}</p>
+
+      <GuideCta
+        placement="top"
+        pageType="gf"
+        slug={params.slug}
+        text={`Standing in the aisle? Photograph the label and Sift flags hidden gluten in ${t.term.toLowerCase()} — tuned to how strict you need to be.`}
+      />
       {t.aliases && t.aliases.length > 0 && (
         <p className="mt-3 text-sm text-gray-500">
           Also appears on labels as: {t.aliases.join(", ")}.
@@ -111,15 +114,11 @@ export default function GfTermPage({ params }: { params: { slug: string } }) {
       </h2>
       <p className="mt-2 leading-relaxed text-gray-700">{CELIAC[t.status]}</p>
 
-      <div className="card mt-10 p-5 text-center">
-        <p className="font-semibold text-grain-900">
-          Standing in the aisle? Photograph the ingredient list and Sift flags
-          hidden gluten in seconds — tuned to how strict you need to be.
-        </p>
-        <a href={DOWNLOAD_PATH} className="btn-primary mt-3 inline-flex">
-          Get Sift free for iPhone
-        </a>
-      </div>
+      <GuideCta
+        pageType="gf"
+        slug={params.slug}
+        text="Standing in the aisle? Photograph the ingredient list and Sift flags hidden gluten in seconds — tuned to how strict you need to be."
+      />
 
       {related.length > 0 && (
         <section className="mt-8">

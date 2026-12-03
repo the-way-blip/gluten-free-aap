@@ -2,7 +2,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SEED_RESTAURANTS } from "@/lib/seed-restaurants";
-import { slugify, SITE, DOWNLOAD_PATH, clip, breadcrumbLd, faqLd, STRICT_CELIAC } from "@/lib/seo";
+import { slugify, SITE, clip, breadcrumbLd, faqLd, STRICT_CELIAC, socialMeta } from "@/lib/seo";
+import { GuideCta } from "@/components/GuideCta";
 import { gradeFor, GRADE_LABELS } from "@/lib/grading";
 import type { Restaurant } from "@/lib/types";
 
@@ -52,18 +53,13 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const r = find(params.slug);
   if (!r) return {};
   const url = `${SITE}/eat/${params.slug}`;
+  const title = titleFor(r.name);
+  const description = clip(`${r.summary} What to order, shared-fryer info and celiac tips.`);
   return {
-    title: titleFor(r.name),
-    description: clip(`${r.summary} What to order, shared-fryer info and celiac tips.`),
+    title,
+    description,
     alternates: { canonical: url },
-    openGraph: {
-      title: `Is ${r.name} gluten-free?`,
-      description: clip(r.summary),
-      url,
-      siteName: "Sift",
-      type: "article",
-      images: ["/ad/sift-ad-import.png"],
-    },
+    ...socialMeta(title, description, url),
   };
 }
 
@@ -113,6 +109,13 @@ export default function EatPage({ params }: { params: { slug: string } }) {
 
       <p className="mt-4 leading-relaxed text-gray-700">{r.summary}</p>
 
+      <GuideCta
+        placement="top"
+        pageType="eat"
+        slug={params.slug}
+        text={`This is the best-case grade. Sift re-grades ${r.name} for your strictness level — shared fryers, oats, traces and all.`}
+      />
+
       <h2 className="font-display mt-8 text-xl font-semibold text-grain-900">
         What&apos;s safe to order at {r.name}
       </h2>
@@ -156,15 +159,11 @@ export default function EatPage({ params }: { params: { slug: string } }) {
         ))}
       </dl>
 
-      <div className="card mt-10 p-5 text-center">
-        <p className="font-semibold text-grain-900">
-          The best-case grade assumes a relaxed eater. Strict celiac? Sift re-grades every
-          restaurant for <em>your</em> level — shared fryers, oats, traces and all.
-        </p>
-        <a href={DOWNLOAD_PATH} className="btn-primary mt-3 inline-flex">
-          Get Sift free for iPhone
-        </a>
-      </div>
+      <GuideCta
+        pageType="eat"
+        slug={params.slug}
+        text="The best-case grade assumes a relaxed eater. Strict celiac? Sift re-grades every restaurant for your level — shared fryers, oats, traces and all."
+      />
 
       {related.length > 0 && (
         <section className="mt-8">
