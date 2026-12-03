@@ -7,6 +7,7 @@ import { GuideCta, JsonLd } from "@/components/GuideCta";
 import { RECIPE_IMAGES, pexelsSrc, schemaImages } from "@/lib/recipe-images";
 
 /** Public, server-rendered page for one of Sift's built-in gluten-free recipes. */
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return PUBLIC_RECIPES.map((r) => ({ slug: recipeSlug(r) }));

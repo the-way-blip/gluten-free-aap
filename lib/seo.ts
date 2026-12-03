@@ -49,6 +49,42 @@ export function socialMeta(
   };
 }
 
+/**
+ * SERP title. Keeps "Is {name} Gluten-Free?" at the front and stays within
+ * about 60 characters, adding "| Sift" only when it still fits.
+ */
+export function questionTitle(name: string): string {
+  const branded = `Is ${name} Gluten-Free? | Sift`;
+  if (branded.length <= 60) return branded;
+  const plain = `Is ${name} Gluten-Free?`;
+  if (plain.length <= 60) return plain;
+  const prefix = "Is ";
+  const suffix = " Gluten-Free?";
+  const room = 60 - prefix.length - suffix.length;
+  const cut = name.slice(0, room).replace(/\s+\S*$/, "").trim();
+  return `${prefix}${cut || name.slice(0, room)}${suffix}`;
+}
+
+/**
+ * Meta description made of complete sentences, at most `max` characters.
+ * Never ends on a cut-off ellipsis. Returns "" when nothing complete fits.
+ */
+export function metaDescription(text: string, max = 155): string {
+  let t = text.replace(/\s+/g, " ").trim();
+  if (!t) return "";
+  if (!/[.!?]$/.test(t) && t.length + 1 <= max) t += ".";
+  const parts = t.match(/[^.!?]+[.!?]+/g);
+  if (!parts) return t.length <= max ? t : "";
+  let out = "";
+  for (const part of parts) {
+    const sentence = part.trim();
+    const next = out ? `${out} ${sentence}` : sentence;
+    if (next.length <= max) out = next;
+    else break;
+  }
+  return out;
+}
+
 /** Trim to <= max chars on a word boundary (for meta descriptions). */
 export function clip(s: string, max = 155): string {
   const t = s.replace(/\s+/g, " ").trim();
@@ -69,6 +105,25 @@ export function breadcrumbLd(items: { name: string; path: string }[]) {
       name: it.name,
       item: `${SITE}${it.path}`,
     })),
+  };
+}
+
+export function articleLd(opts: {
+  headline: string;
+  description: string;
+  path: string;
+  /** ISO date, included only when the page actually has one. */
+  dateModified?: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: opts.headline,
+    description: opts.description,
+    mainEntityOfPage: `${SITE}${opts.path}`,
+    author: { "@type": "Organization", name: "Sift" },
+    publisher: { "@type": "Organization", name: "Sift" },
+    ...(opts.dateModified ? { dateModified: opts.dateModified } : {}),
   };
 }
 
