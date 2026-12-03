@@ -20,13 +20,16 @@ export function AppStoreBadge({
   height = 44,
   pageType,
   slug,
+  onLead,
 }: {
   className?: string;
   height?: number;
-  /** Page type for the App Store campaign token (`pt`), e.g. "home" or "eat". */
+  /** Page type for the App Store campaign token (`pt`), e.g. "home", "eat", or "holiday". */
   pageType?: string;
   /** Page slug for the campaign token (`ct`). Defaults to the page type. */
   slug?: string;
+  /** Extra click hook. The Lead event still fires. */
+  onLead?: () => void;
 }) {
   // Official badge aspect ratio is ~120 x 40 (3:1).
   const width = Math.round((height * 120) / 40);
@@ -37,7 +40,10 @@ export function AppStoreBadge({
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Download Sift on the App Store"
-      onClick={() => trackPixel("Lead")}
+      onClick={() => {
+        trackPixel("Lead");
+        onLead?.();
+      }}
       className={`inline-block ${className}`}
     >
       <svg

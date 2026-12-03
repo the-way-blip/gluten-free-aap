@@ -6,6 +6,7 @@ import { slugify, SITE, breadcrumbLd, faqLd, articleLd, socialMeta, questionTitl
 import { GuideCta } from "@/components/GuideCta";
 import { GuideFreshness } from "@/components/GuideFreshness";
 import type { GlutenTerm } from "@/lib/gluten-reference";
+import { holidayRecipesForTerm } from "@/lib/holiday-recipes";
 
 /**
  * Public, server-rendered SEO page: "Is <ingredient> gluten-free?"
@@ -82,6 +83,7 @@ export default function GfTermPage({ params }: { params: { slug: string } }) {
   const related = GLUTEN_TERMS.filter(
     (o) => o.status === t.status && o.term !== t.term
   ).slice(0, 6);
+  const holiday = holidayRecipesForTerm(t.term).slice(0, 6);
   const faqs = faqsFor(t);
   const description = descriptionFor(t);
   const path = `/gf/${params.slug}`;
@@ -135,6 +137,31 @@ export default function GfTermPage({ params }: { params: { slug: string } }) {
         Is {t.term.toLowerCase()} safe for celiac?
       </h2>
       <p className="mt-2 leading-relaxed text-gray-700">{CELIAC[t.status]}</p>
+
+      {holiday.length > 0 && (
+        <section className="mt-8">
+          <h2 className="font-display text-xl font-semibold text-grain-900">
+            Gluten-free holiday recipes
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-gray-600">
+            Where {t.term.toLowerCase()} shows up in Christmas cooking, and what to use instead.
+          </p>
+          <ul className="mt-2 space-y-1">
+            {holiday.map((r) => (
+              <li key={r.slug}>
+                <Link href={`/holiday/${r.slug}`} className="font-semibold text-leaf-700 underline">
+                  {r.h1}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-sm">
+            <Link href="/holiday" className="font-semibold text-leaf-700 underline">
+              All gluten-free holiday recipes
+            </Link>
+          </p>
+        </section>
+      )}
 
       <GuideCta
         pageType="gf"

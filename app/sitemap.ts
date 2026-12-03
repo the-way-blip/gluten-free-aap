@@ -7,6 +7,7 @@ import { brandCategorySlug } from "@/lib/brand-pages";
 import { PUBLIC_RECIPES, recipeSlug } from "@/lib/recipe-pages";
 import { LEARN_GUIDES } from "@/lib/learn-content";
 import { learnSlug } from "@/lib/learn-pages";
+import { HOLIDAY_RECIPES } from "@/lib/holiday-recipes";
 
 /**
  * Sitemap entries. `lastmod` is included only when that page's data has a real
@@ -29,6 +30,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry(`${SITE}/gluten-free-brands`),
     ...BRAND_CATEGORIES.map((c) => entry(`${SITE}/gluten-free-brands/${brandCategorySlug(c)}`)),
     entry(`${SITE}/gluten-free-recipes`),
+    entry(`${SITE}/holiday`),
+    ...HOLIDAY_RECIPES.map((r) => entry(`${SITE}/holiday/${r.slug}`)),
     ...PUBLIC_RECIPES.map((r) => entry(`${SITE}/gluten-free-recipes/${recipeSlug(r)}`)),
     ...SEED_RESTAURANTS.map((r) => entry(`${SITE}/eat/${slugify(r.name)}`, r.updated)),
     ...GLUTEN_TERMS.map((t) => entry(`${SITE}/gf/${slugify(t.term)}`)),
