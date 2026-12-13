@@ -4,6 +4,7 @@ import { SEED_RESTAURANTS } from "@/lib/seed-restaurants";
 import { gradeFor } from "@/lib/grading";
 import { slugify, breadcrumbLd, faqLd, STRICT_CELIAC } from "@/lib/seo";
 import { GuideCta, JsonLd } from "@/components/GuideCta";
+import { CUISINE_HUBS } from "@/lib/cuisine-hubs";
 import type { Letter } from "@/lib/types";
 
 /** Public SEO hub: fast food chains ranked for a strict celiac eater. */
@@ -125,6 +126,29 @@ export default function FastFoodPage() {
       </dl>
 
       <GuideCta text="Not strict celiac? Sift re-grades every restaurant for how careful you need to be." />
+
+      <section className="mt-10">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-400">
+          More gluten-free dining guides
+        </h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {CUISINE_HUBS.map((h) => (
+            <Link
+              key={h.slug}
+              href={`/${h.slug}`}
+              className="chip bg-leaf-50 font-semibold text-leaf-700 hover:bg-leaf-100"
+            >
+              {h.label}
+            </Link>
+          ))}
+        </div>
+        <p className="mt-4 text-sm text-gray-500">
+          Also:{" "}
+          <Link href="/eat" className="font-semibold text-leaf-700 underline">all restaurant guides</Link>{" "}
+          ·{" "}
+          <Link href="/gf" className="font-semibold text-leaf-700 underline">is it gluten-free?</Link>
+        </p>
+      </section>
 
       <p className="mt-8 text-xs leading-relaxed text-gray-400">
         Guidance, not medical advice. Menus and kitchen practices vary by location
