@@ -13,7 +13,7 @@ import { MetaPixel } from "@/components/MetaPixel";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { DeepLinks } from "@/components/DeepLinks";
 import { ReviewPrompt } from "@/components/ReviewPrompt";
-import { APP_STORE_ID } from "@/lib/app-store";
+import { APP_STORE_ID, APPLE_PROVIDER_TOKEN } from "@/lib/app-store";
 
 const SITE_TITLE = "Sift — Eat gluten-free with ease";
 const SITE_DESCRIPTION =
@@ -37,8 +37,12 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
-  // Safari Smart App Banner: offers the App Store download on iPhone visits.
-  itunes: { appId: APP_STORE_ID },
+  // Safari Smart App Banner with campaign data so banner installs are attributed too.
+  other: {
+    "apple-itunes-app": APPLE_PROVIDER_TOKEN
+      ? `app-id=${APP_STORE_ID}, affiliate-data=pt=${APPLE_PROVIDER_TOKEN}&ct=smart-banner`
+      : `app-id=${APP_STORE_ID}`,
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
