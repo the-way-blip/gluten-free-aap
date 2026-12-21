@@ -9,14 +9,14 @@ function one(value: string | string[] | undefined): string | undefined {
 export const metadata: Metadata = {
   title: "Get Sift — Gluten-free, made easy",
   description:
-    "Download Sift free on the App Store. Personalized gluten-free recipes, safe restaurants, and smart shopping — with a 7-day free Premium trial.",
+    "Download Sift free on the App Store. Gluten-free recipes, restaurant guides graded to your comfort level, and smart shopping lists, with a 7-day free Premium trial.",
   // Guide CTAs link here with UTM params; consolidate them on one URL.
   alternates: { canonical: "/download" },
 };
 
 const PERKS = [
   { emoji: "🍳", text: "Recipes tuned to how careful you need to be" },
-  { emoji: "🍽️", text: "Restaurants graded for your safety" },
+  { emoji: "🍽️", text: "Restaurant guides graded to your comfort level" },
   { emoji: "🏷️", text: "Check any label or ingredient in seconds" },
   { emoji: "🛒", text: "Smart, gluten-free shopping lists" },
 ];
@@ -53,8 +53,8 @@ export default function DownloadPage({
         <span className="text-clay-600">made easy.</span>
       </h1>
       <p className="mt-3 text-lg text-gray-600">
-        Recipes, safe places to eat out, and smart shopping — for however
-        careful you need to be.
+        Recipes, restaurant guides, and smart shopping lists, set to how
+        careful you want to be.
       </p>
 
       <div className="mt-6 w-full rounded-2xl bg-leaf-50 p-4 text-leaf-800">

@@ -24,9 +24,9 @@ export function AppStoreBadge({
 }: {
   className?: string;
   height?: number;
-  /** Page type for the App Store campaign token (`pt`), e.g. "home", "eat", or "holiday". */
+  /** Page type used to build the App Store campaign token (`ct`), e.g. "home", "eat", or "holiday". */
   pageType?: string;
-  /** Page slug for the campaign token (`ct`). Defaults to the page type. */
+  /** Page slug combined into `ct` as "<pageType>-<slug>". Defaults to the page type. */
   slug?: string;
   /** Extra click hook. The Lead event still fires. */
   onLead?: () => void;

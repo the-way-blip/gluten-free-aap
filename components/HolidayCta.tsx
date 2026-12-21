@@ -24,7 +24,7 @@ export function trackHolidayTrial(slug: string) {
 
 /**
  * App Store trial CTA for the holiday pages.
- * `pt=holiday` and `ct` is the page slug. Lead plus a custom pixel event.
+ * `ct` is "holiday-<slug>" (and `pt` is the Apple provider token when set). Lead plus a custom pixel event.
  */
 export function HolidayCta({
   slug,
