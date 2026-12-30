@@ -17,14 +17,22 @@ function campaignToken(value: string): string {
 }
 
 /**
+ * Apple's `pt` is the numeric provider token for the developer account (App Store
+ * Connect > App Analytics > Campaigns > campaign link generator), not a page type.
+ * Set NEXT_PUBLIC_APPLE_PROVIDER_TOKEN in Vercel. Without it, links carry only `ct`.
+ */
+export const APPLE_PROVIDER_TOKEN = (process.env.NEXT_PUBLIC_APPLE_PROVIDER_TOKEN || "").replace(/\D/g, "");
+
+/**
  * App Store link with Apple campaign parameters.
- * `pt` is the page type (holiday, eat, gf, home, …) and `ct` is the slug.
+ * `ct` is "<pageType>-<slug>" (max 40 chars) so App Analytics can tell pages apart.
  * `mt=8` marks an iOS app. The listing still opens if Apple ignores a token.
  */
 export function appStoreCampaignUrl(pageType: string, slug?: string): string {
   const url = new URL(APP_STORE_URL);
-  url.searchParams.set("pt", campaignToken(pageType));
-  url.searchParams.set("ct", campaignToken(slug || pageType));
+  if (APPLE_PROVIDER_TOKEN) url.searchParams.set("pt", APPLE_PROVIDER_TOKEN);
+  const ct = slug && slug !== pageType ? `${pageType}-${slug}` : pageType;
+  url.searchParams.set("ct", campaignToken(ct));
   url.searchParams.set("mt", "8");
   return url.toString();
 }

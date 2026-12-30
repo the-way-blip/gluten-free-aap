@@ -5,7 +5,7 @@ import { DOWNLOAD_PATH } from "@/lib/seo";
  * Download call-to-action used on public guide pages.
  * `placement="top"` is the prominent teaser near the start of the page.
  * When `pageType` is set, the button goes straight to the App Store with
- * campaign parameters (`pt` = page type, `ct` = slug).
+ * campaign parameters (`pt` = Apple provider token, `ct` = "<pageType>-<slug>").
  */
 export function GuideCta({
   text,

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { SEED_RESTAURANTS } from "@/lib/seed-restaurants";
 import { slugify, SITE, socialMeta } from "@/lib/seo";
 import { GuideCta } from "@/components/GuideCta";
+import { CUISINE_HUBS } from "@/lib/cuisine-hubs";
 
 const title = "Gluten-Free Restaurant Guides — What's Safe to Order | Sift";
 const description =
@@ -38,11 +39,25 @@ export default function EatIndexPage() {
         slug="index"
         text="Sift re-grades every restaurant for your strictness level — shared fryers, oats, traces and all."
       />
-      <p className="mt-3">
-        <Link href="/gluten-free-fast-food" className="font-semibold text-leaf-700 underline">
-          See fast food chains ranked for celiac
-        </Link>
-      </p>
+      <section className="mt-6">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-400">
+          Browse by cuisine
+        </h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link href="/gluten-free-fast-food" className="chip bg-leaf-50 font-semibold text-leaf-700 hover:bg-leaf-100">
+            Fast food
+          </Link>
+          {CUISINE_HUBS.map((h) => (
+            <Link
+              key={h.slug}
+              href={`/${h.slug}`}
+              className="chip bg-leaf-50 font-semibold text-leaf-700 hover:bg-leaf-100"
+            >
+              {h.label}
+            </Link>
+          ))}
+        </div>
+      </section>
       {[...byCategory.entries()].map(([cat, list]) => (
         <section key={cat} className="mt-8">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-400">{cat}</h2>

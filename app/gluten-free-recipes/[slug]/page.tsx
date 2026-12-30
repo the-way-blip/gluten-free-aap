@@ -9,6 +9,11 @@ import { RECIPE_IMAGES, pexelsSrc, schemaImages } from "@/lib/recipe-images";
 /** Public, server-rendered page for one of Sift's built-in gluten-free recipes. */
 export const dynamicParams = false;
 
+/** Shorter titles for recipes whose built-in name is very long (URLs stay the same). */
+const SEO_TITLE: Record<string, string> = {
+  "lemon-garlic-roasted-mediterranean-vegetables": "Lemon Garlic Roasted Vegetables (Gluten-Free, 40 Min)",
+};
+
 export function generateStaticParams() {
   return PUBLIC_RECIPES.map((r) => ({ slug: recipeSlug(r) }));
 }
@@ -16,9 +21,12 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const r = findRecipe(params.slug);
   if (!r) return {};
-  const t = `Gluten-Free ${r.title} Recipe`;
-  const title = t.length + 7 <= 60 ? `${t} | Sift` : t;
-  const description = clip(`${r.description} Ready in ${r.time} minutes, serves ${r.servings}.`);
+  // Lead with the dish name (what people search), then the benefit. Slugs stay unchanged.
+  const t = SEO_TITLE[params.slug] ?? `${r.title} (Gluten-Free, ${r.time} Min)`;
+  const title = t.length > 60 ? `${r.title} Recipe, Gluten-Free` : t;
+  const description = clip(
+    `${r.title}, gluten-free: ${r.time} minutes, serves ${r.servings}. Full ingredients and steps, plus the labels to check on packaged items. Free recipe.`
+  );
   const url = `${SITE}/gluten-free-recipes/${params.slug}`;
   const img = RECIPE_IMAGES[params.slug];
   return {
@@ -112,6 +120,12 @@ export default function RecipePage({ params }: { params: { slug: string } }) {
         </figure>
       )}
       <p className="mt-3 leading-relaxed text-gray-700">{r.description}</p>
+      <GuideCta
+        placement="top"
+        pageType="recipe"
+        slug={params.slug}
+        text="Have a family recipe with gluten in it? Paste the link and Sift swaps it for you."
+      />
       <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
         <span className="chip bg-leaf-50 text-leaf-700">{r.time} min</span>
         <span className="chip bg-grain-100 text-grain-800">Serves {r.servings}</span>
@@ -139,7 +153,11 @@ export default function RecipePage({ params }: { params: { slug: string } }) {
       <h2 className="font-display mt-8 text-xl font-semibold text-grain-900">Keeping it gluten-free</h2>
       <p className="mt-2 leading-relaxed text-gray-700">{r.glutenFreeNote}</p>
 
-      <GuideCta text="Save this recipe, scale it, and add the ingredients to your shopping list in Sift." />
+      <GuideCta
+        pageType="recipe"
+        slug={params.slug}
+        text="Save this recipe, scale it, and add the ingredients to your shopping list in Sift."
+      />
 
       {more.length > 0 && (
         <section className="mt-8">

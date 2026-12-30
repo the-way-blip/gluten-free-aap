@@ -30,7 +30,7 @@ const SEED_RECIPES_CORE: Recipe[] = [
       "Finish with basil and a drizzle of balsamic.",
     ],
     glutenFreeNote:
-      "100% naturally gluten-free — safe even for strict/celiac eaters. Just check your balsamic is plain vinegar.",
+      "Naturally gluten-free, with no substitutions needed. Check that the balsamic is plain vinegar.",
     source: "seed",
   },
   {
@@ -90,7 +90,7 @@ const SEED_RECIPES_CORE: Recipe[] = [
       "Season and serve.",
     ],
     glutenFreeNote:
-      "Entirely whole-vegetable based — strict/celiac safe with no substitutions.",
+      "Entirely vegetable-based, with no substitutions needed.",
     source: "seed",
   },
   {

@@ -65,6 +65,15 @@ export default function HolidayPage() {
           Sift turns any recipe into a gluten-free one. The sugar cookies, the pecan pie, the stuffing on the card in the drawer.
         </p>
         <HolidayCta slug="holiday" tone="hero" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/holiday/sift-import.jpg"
+          width={420}
+          height={908}
+          alt="Sift app: paste a recipe and see it rewritten gluten-free with the swaps shown"
+          loading="lazy"
+          className="mx-auto mt-6 w-56 rounded-2xl shadow-soft"
+        />
       </header>
 
       <p className="mt-6 leading-relaxed text-gray-700">
