@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GLUTEN_TERMS, STATUS_META } from "@/lib/gluten-reference";
-import { slugify, SITE, breadcrumbLd, faqLd, articleLd, socialMeta, questionTitle, metaDescription } from "@/lib/seo";
+import { slugify, SITE, breadcrumbLd, faqLd, articleLd, socialMeta, questionTitle, metaDescription, titleCaseIngredient } from "@/lib/seo";
 import { GuideCta } from "@/components/GuideCta";
 import { GuideFreshness } from "@/components/GuideFreshness";
 import type { GlutenTerm } from "@/lib/gluten-reference";
@@ -30,20 +30,27 @@ const ANSWER: Record<string, string> = {
   safe: "Yes — it's gluten-free.",
 };
 
-const CELIAC: Record<string, string> = {
-  contains: "No. If you have celiac disease, avoid it entirely.",
+const CLOSE_AVOIDANCE: Record<string, string> = {
+  contains: "No. If you avoid gluten for celiac or sensitivity, skip it entirely.",
   risky:
     "Only when the label confirms a gluten-free source or the product is certified gluten-free.",
   "usually-safe":
     "Usually, but read the label every time, since some brands use a gluten source or share equipment.",
-  safe: "Yes, on its own. Cross-contamination during processing is the main risk, so certified gluten-free products are the safest choice.",
+  safe: "Yes, on its own. Cross-contact during processing is the main variable, so certified gluten-free products are the clearer pick.",
+};
+
+const PUBLIC_STATUS_LABEL: Record<string, string> = {
+  contains: "Contains gluten",
+  risky: "Risky — verify",
+  "usually-safe": "Usually gluten-free",
+  safe: "Gluten-free",
 };
 
 function faqsFor(t: GlutenTerm) {
-  const name = t.term.toLowerCase();
+  const name = titleCaseIngredient(t.term);
   const faqs = [
     { q: `Is ${name} gluten-free?`, a: `${ANSWER[t.status]} ${t.note}` },
-    { q: `Is ${name} safe for celiac?`, a: CELIAC[t.status] },
+    { q: `Is ${name} gluten-free if you avoid traces?`, a: CLOSE_AVOIDANCE[t.status] },
   ];
   if (t.aliases && t.aliases.length > 0) {
     faqs.push({
@@ -65,7 +72,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const t = find(params.slug);
   if (!t) return {};
   const url = `${SITE}/gf/${params.slug}`;
-  const title = questionTitle(t.term);
+  const title = questionTitle(titleCaseIngredient(t.term));
   const description = descriptionFor(t);
   return {
     title,
@@ -79,6 +86,7 @@ export default function GfTermPage({ params }: { params: { slug: string } }) {
   const t = find(params.slug);
   if (!t) notFound();
   const meta = STATUS_META[t.status];
+  const displayName = titleCaseIngredient(t.term);
 
   const related = GLUTEN_TERMS.filter(
     (o) => o.status === t.status && o.term !== t.term
@@ -90,10 +98,10 @@ export default function GfTermPage({ params }: { params: { slug: string } }) {
   const ld = [
     breadcrumbLd([
       { name: "Ingredient guide", path: "/gf" },
-      { name: t.term, path },
+      { name: displayName, path },
     ]),
     articleLd({
-      headline: `Is ${t.term.toLowerCase()} gluten-free?`,
+      headline: `Is ${displayName} gluten-free?`,
       description,
       path,
       dateModified: t.verified,
@@ -111,11 +119,11 @@ export default function GfTermPage({ params }: { params: { slug: string } }) {
         <Link href="/gf" className="hover:underline">Gluten-free ingredient guide</Link>
       </p>
       <h1 className="font-display mt-1 text-3xl font-semibold text-grain-900">
-        Is {t.term.toLowerCase()} gluten-free?
+        Is {displayName} gluten-free?
       </h1>
       <div className="mt-4 flex items-center gap-2">
         <span className={`inline-block h-3 w-3 rounded-full ${meta.dot}`} />
-        <span className={`chip ${meta.chip}`}>{meta.label}</span>
+        <span className={`chip ${meta.chip}`}>{PUBLIC_STATUS_LABEL[t.status] ?? meta.label}</span>
       </div>
       <p className="mt-4 text-lg font-semibold text-grain-900">{ANSWER[t.status]}</p>
       <p className="mt-2 leading-relaxed text-gray-700">{t.note}</p>
@@ -125,7 +133,7 @@ export default function GfTermPage({ params }: { params: { slug: string } }) {
         placement="top"
         pageType="gf"
         slug={params.slug}
-        text={`Standing in the aisle? Photograph the label and Sift flags hidden gluten in ${t.term.toLowerCase()} — tuned to how strict you need to be.`}
+        text={`Standing in the aisle? Photograph the label and Sift flags hidden gluten in ${displayName} — tuned to how strict you need to be.`}
       />
       {t.aliases && t.aliases.length > 0 && (
         <p className="mt-3 text-sm text-gray-500">
@@ -134,9 +142,9 @@ export default function GfTermPage({ params }: { params: { slug: string } }) {
       )}
 
       <h2 className="font-display mt-8 text-xl font-semibold text-grain-900">
-        Is {t.term.toLowerCase()} safe for celiac?
+        Is {displayName} gluten-free if you avoid traces?
       </h2>
-      <p className="mt-2 leading-relaxed text-gray-700">{CELIAC[t.status]}</p>
+      <p className="mt-2 leading-relaxed text-gray-700">{CLOSE_AVOIDANCE[t.status]}</p>
 
       {holiday.length > 0 && (
         <section className="mt-8">
@@ -144,7 +152,7 @@ export default function GfTermPage({ params }: { params: { slug: string } }) {
             Gluten-free holiday recipes
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-gray-600">
-            Where {t.term.toLowerCase()} shows up in Christmas cooking, and what to use instead.
+            Where {displayName} shows up in Christmas cooking, and what to use instead.
           </p>
           <ul className="mt-2 space-y-1">
             {holiday.map((r) => (
@@ -176,7 +184,7 @@ export default function GfTermPage({ params }: { params: { slug: string } }) {
             {related.map((o) => (
               <li key={o.term}>
                 <Link href={`/gf/${slugify(o.term)}`} className="font-semibold text-leaf-700 underline">
-                  Is {o.term.toLowerCase()} gluten-free?
+                  Is {titleCaseIngredient(o.term)} gluten-free?
                 </Link>
               </li>
             ))}

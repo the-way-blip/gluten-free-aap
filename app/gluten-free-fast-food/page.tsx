@@ -7,12 +7,12 @@ import { GuideCta, JsonLd } from "@/components/GuideCta";
 import { CUISINE_HUBS } from "@/lib/cuisine-hubs";
 import type { Letter } from "@/lib/types";
 
-/** Public SEO hub: fast food chains ranked for a strict celiac eater. */
+/** Public SEO hub: fast food chains ranked by comfort level. */
 
 export const metadata: Metadata = {
-  title: "Gluten-Free Fast Food Ranked for Celiac | Sift",
+  title: "Gluten-Free Fast Food Ranked by Comfort Level | Sift",
   description:
-    "Fast food chains ranked by how safe they are for celiac: dedicated fryers, gluten-free buns, cross-contamination practices and what to order at each.",
+    "Fast food chains ranked by comfort level: dedicated fryers, gluten-free buns, cross-contact practices and what to order at each.",
   alternates: { canonical: "/gluten-free-fast-food" },
 };
 
@@ -37,11 +37,11 @@ export default function FastFoodPage() {
 
   const faqs = [
     {
-      q: "What is the safest fast food for celiac?",
+      q: "Which fast food chains rank highest for a strict gluten-free diet?",
       a:
         top.length > 0
-          ? `In Sift's grading, ${top.slice(0, 4).map((x) => x.r.name).join(", ")} rank highest for a strict celiac eater. Always tell staff about the allergy and confirm at your location.`
-          : "Few fast food chains are fully safe for celiac. Choose places with no shared fryer and tell staff about the allergy.",
+          ? `In Sift's grading, ${top.slice(0, 4).map((x) => x.r.name).join(", ")} rank highest for a highest-caution gluten-free diner. Always tell staff you need gluten-free handling and confirm at your location.`
+          : "Few fast food chains grade at the top for a highest-caution gluten-free diner. Choose places with no shared fryer and tell staff you need gluten-free handling.",
     },
     {
       q: "Which fast food places have a dedicated gluten-free fryer?",
@@ -49,7 +49,7 @@ export default function FastFoodPage() {
     },
     {
       q: "Are fast food fries gluten-free?",
-      a: "Potatoes are, but fries cooked in the same oil as breaded chicken or onion rings pick up gluten. Only fries from a dedicated fryer are safe for celiac.",
+      a: "Potatoes are, but fries cooked in the same oil as breaded chicken or onion rings pick up gluten. Fries from a dedicated fryer avoid that shared oil. Cross-contact varies by kitchen.",
     },
   ];
 
@@ -68,13 +68,13 @@ export default function FastFoodPage() {
         <Link href="/eat" className="hover:underline">Gluten-free restaurant guides</Link>
       </p>
       <h1 className="font-display mt-1 text-3xl font-semibold text-grain-900">
-        Gluten-free fast food, ranked for celiac
+        Gluten-free fast food, ranked by comfort level
       </h1>
       <p className="mt-3 leading-relaxed text-gray-700">
-        Plenty of fast food is gluten-free on paper. For celiac, what matters is
-        the kitchen: shared fryers, shared grills and how staff handle an allergy.
-        This list grades {list.length} chains the way Sift grades them for a strict
-        celiac eater, best first.
+        Plenty of fast food is gluten-free on paper. What matters is
+        the kitchen: shared fryers, shared grills and how staff handle a gluten-free
+        order. This list grades {list.length} chains the way Sift grades them for a
+        highest-caution gluten-free diner, best first.
       </p>
 
       <ol className="mt-6 space-y-3">
@@ -84,7 +84,7 @@ export default function FastFoodPage() {
               <Link href={`/eat/${slugify(r.name)}`} className="font-semibold text-leaf-700 underline">
                 {i + 1}. {r.name}
               </Link>
-              <span className="chip shrink-0 bg-grain-100 text-grain-800">Celiac grade {grade}</span>
+              <span className="chip shrink-0 bg-grain-100 text-grain-800">Comfort grade {grade}</span>
             </div>
             <p className="mt-1 text-sm text-gray-600">{r.summary}</p>
             <p className="mt-1 text-xs text-gray-500">
@@ -125,7 +125,7 @@ export default function FastFoodPage() {
         ))}
       </dl>
 
-      <GuideCta text="Not strict celiac? Sift re-grades every restaurant for how careful you need to be." />
+      <GuideCta text="Sift re-grades every restaurant for how careful you need to be." />
 
       <section className="mt-10">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-400">

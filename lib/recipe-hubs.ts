@@ -35,9 +35,9 @@ const ALL_HUBS: RecipeHub[] = [
     h1: "Easy gluten-free dinner recipes",
     title: "Easy Gluten-Free Dinner Recipes | Sift",
     description:
-      "Gluten-free dinner recipes that are safe as written — skillet meals, sheet-pan dinners and more, each with a note on what to check.",
+      "Gluten-free dinner recipes that are gluten-free as written — skillet meals, sheet-pan dinners and more, each with a note on what to check.",
     intro:
-      "Weeknight-friendly dinners that are gluten-free as written — no special-occasion effort required. Each recipe notes the one or two labels to check (broth, soy sauce, seasoning) so dinner stays safe.",
+      "Weeknight-friendly dinners that are gluten-free as written — no special-occasion effort required. Each recipe notes the one or two labels to check (broth, soy sauce, seasoning) so dinner stays gluten-free.",
     match: (r) => r.mealType === "dinner",
     faqs: [
       {
@@ -56,7 +56,7 @@ const ALL_HUBS: RecipeHub[] = [
     h1: "Gluten-free breakfast recipes",
     title: "Gluten-Free Breakfast Recipes | Sift",
     description:
-      "Gluten-free breakfast recipes beyond toast — eggs, bowls, pancakes and bakes that are safe as written, with a note on what to check.",
+      "Gluten-free breakfast recipes beyond toast — eggs, bowls, pancakes and bakes that are gluten-free as written, with a note on what to check.",
     intro:
       "Breakfast is easy to keep gluten-free once you get past the cereal aisle: eggs, potatoes, yogurt bowls and gluten-free pancakes all work. These recipes are gluten-free as written, with a note on the one ingredient to double-check.",
     match: (r) => r.mealType === "breakfast",
@@ -77,7 +77,7 @@ const ALL_HUBS: RecipeHub[] = [
     h1: "Gluten-free dessert recipes",
     title: "Gluten-Free Dessert Recipes | Sift",
     description:
-      "Gluten-free dessert recipes — cookies, cakes and treats that are safe as written, with a note on the gluten-free flour and mix-ins to use.",
+      "Gluten-free dessert recipes — cookies, cakes and treats that are gluten-free as written, with a note on the gluten-free flour and mix-ins to use.",
     intro:
       "You don't have to give up dessert — a good 1-to-1 gluten-free flour blend handles most cookies, cakes and quick breads. These recipes are gluten-free as written, with a note on the flour and any mix-ins to check.",
     match: (r) => r.mealType === "dessert" || r.cuisine === "dessert",
@@ -88,7 +88,7 @@ const ALL_HUBS: RecipeHub[] = [
       },
       {
         q: "Is chocolate gluten-free for baking?",
-        a: "Pure chocolate and cocoa are gluten-free, but watch for cookie pieces, malt or 'may contain wheat' lines on chips and bars. Choose a certified gluten-free chocolate to be safe.",
+        a: "Pure chocolate and cocoa are gluten-free, but watch for cookie pieces, malt or 'may contain wheat' lines on chips and bars. Choose a certified gluten-free chocolate to be sure.",
       },
     ],
   },
@@ -98,7 +98,7 @@ const ALL_HUBS: RecipeHub[] = [
     h1: "Gluten-free lunch recipes",
     title: "Gluten-Free Lunch Recipes | Sift",
     description:
-      "Gluten-free lunch recipes that travel — bowls, salads and wraps that are safe as written, with a note on what to check.",
+      "Gluten-free lunch recipes that travel — bowls, salads and wraps that are gluten-free as written, with a note on what to check.",
     intro:
       "Lunch without the sandwich: grain bowls, big salads and lettuce or corn wraps all pack well and stay gluten-free. These recipes are gluten-free as written, with a note on dressings and add-ins to check.",
     match: (r) => r.mealType === "lunch",
@@ -140,7 +140,7 @@ const ALL_HUBS: RecipeHub[] = [
     h1: "Gluten-free side dishes",
     title: "Gluten-Free Side Dish Recipes | Sift",
     description:
-      "Gluten-free side dishes for any meal — vegetables, grains and potatoes that are safe as written, with a note on what to check.",
+      "Gluten-free side dishes for any meal — vegetables, grains and potatoes that are gluten-free as written, with a note on what to check.",
     intro:
       "Sides are where naturally gluten-free foods shine: roasted vegetables, potatoes, rice and corn. These recipes are gluten-free as written, with a note on any sauce or topping to check.",
     match: (r) => r.mealType === "side",
@@ -162,7 +162,7 @@ const ALL_HUBS: RecipeHub[] = [
     h1: "Gluten-free Italian recipes",
     title: "Gluten-Free Italian Recipes | Sift",
     description:
-      "Gluten-free Italian recipes — pasta, risotto and more that are safe as written, with a note on the gluten-free pasta and flour to use.",
+      "Gluten-free Italian recipes — pasta, risotto and more that are gluten-free as written, with a note on the gluten-free pasta and flour to use.",
     intro:
       "Italian cooking leans on pasta and bread, but gluten-free pasta and a few swaps make it work. These recipes are gluten-free as written, with a note on the pasta or flour to use.",
     match: (r) => r.cuisine === "italian",
@@ -183,7 +183,7 @@ const ALL_HUBS: RecipeHub[] = [
     h1: "Gluten-free Mexican recipes",
     title: "Gluten-Free Mexican Recipes | Sift",
     description:
-      "Gluten-free Mexican recipes — tacos, bowls and more built on corn and naturally safe ingredients, with a note on what to check.",
+      "Gluten-free Mexican recipes — tacos, bowls and more built on corn and naturally gluten-free ingredients, with a note on what to check.",
     intro:
       "Mexican food is one of the easiest cuisines to keep gluten-free: corn tortillas, rice, beans and grilled meats do most of the work. These recipes are gluten-free as written, with a note on tortillas and seasoning.",
     match: (r) => r.cuisine === "mexican",
@@ -204,7 +204,7 @@ const ALL_HUBS: RecipeHub[] = [
     h1: "Gluten-free Asian recipes",
     title: "Gluten-Free Asian Recipes | Sift",
     description:
-      "Gluten-free Asian recipes — stir-fries, rice bowls and noodles that are safe as written, with a note on the soy sauce swap to use.",
+      "Gluten-free Asian recipes — stir-fries, rice bowls and noodles that are gluten-free as written, with a note on the soy sauce swap to use.",
     intro:
       "The one thing to fix across Asian cooking is soy sauce — it's brewed with wheat. Swap in tamari and most stir-fries, rice bowls and rice-noodle dishes are easy to keep gluten-free. These recipes are gluten-free as written.",
     match: (r) => r.cuisine === "asian",
@@ -225,7 +225,7 @@ const ALL_HUBS: RecipeHub[] = [
     h1: "Gluten-free Indian recipes",
     title: "Gluten-Free Indian Recipes | Sift",
     description:
-      "Gluten-free Indian recipes — curries and rice dishes that are naturally safe, with a note on what to check (asafoetida, naan, some spice blends).",
+      "Gluten-free Indian recipes — curries and rice dishes that are naturally gluten-free, with a note on what to check (asafoetida, naan, some spice blends).",
     intro:
       "A lot of Indian cooking is naturally gluten-free — curries, dals and rice dishes built on spices, lentils and vegetables. The watch-outs are naan and roti, asafoetida (often cut with wheat) and a few spice blends. These recipes are gluten-free as written.",
     match: (r) => r.cuisine === "indian",
@@ -235,7 +235,7 @@ const ALL_HUBS: RecipeHub[] = [
         a: "Many curries, dals and rice dishes are naturally gluten-free. Avoid naan, roti and other wheat breads, and check that your asafoetida (hing) is gluten-free, since it's often blended with wheat flour.",
       },
       {
-        q: "Is rice safe on a gluten-free diet?",
+        q: "Is rice gluten-free?",
         a: "Plain rice — basmati, jasmine, brown or white — is naturally gluten-free, which makes it the backbone of gluten-free Indian meals.",
       },
     ],
@@ -246,7 +246,7 @@ const ALL_HUBS: RecipeHub[] = [
     h1: "Gluten-free Mediterranean recipes",
     title: "Gluten-Free Mediterranean Recipes | Sift",
     description:
-      "Gluten-free Mediterranean recipes — grilled proteins, vegetables and legumes that are naturally safe, with a note on what to check.",
+      "Gluten-free Mediterranean recipes — grilled proteins, vegetables and legumes that are naturally gluten-free, with a note on what to check.",
     intro:
       "Mediterranean food is a natural fit for gluten-free eating: grilled proteins, vegetables, olive oil, legumes and rice carry most dishes. The things to watch are pita, couscous and bulgur. These recipes are gluten-free as written.",
     match: (r) => r.cuisine === "mediterranean",
@@ -267,7 +267,7 @@ const ALL_HUBS: RecipeHub[] = [
     h1: "Gluten-free French recipes",
     title: "Gluten-Free French Recipes | Sift",
     description:
-      "Gluten-free French recipes — naturally safe classics and swaps for the flour-based ones, with a note on what to check.",
+      "Gluten-free French recipes — naturally gluten-free classics and swaps for the flour-based ones, with a note on what to check.",
     intro:
       "French cooking relies on butter, cream, eggs and wine more than flour, so many classics are naturally gluten-free — and the floury ones swap cleanly. These recipes are gluten-free as written, with a note on any thickener to check.",
     match: (r) => r.cuisine === "french",

@@ -11,12 +11,12 @@ import { APP_STORE_URL } from "@/lib/app-store";
  */
 const SHARE_TITLE = "Sift — Gluten-Free Made Easy";
 const SHARE_DESCRIPTION =
-  "Turn any recipe gluten-free, check labels, and order safely at 80+ chains. Free on iPhone.";
+  "Turn any recipe gluten-free, check labels, and find gluten-free options at 80+ chains. Free on iPhone.";
 
 export const metadata: Metadata = {
   title: "Sift — Gluten-Free Made Easy | Recipes, Restaurants & Label Checks",
   description:
-    "Turn any recipe gluten-free, check ingredient labels, and see what's safe to order at 80+ restaurant chains. Free on iPhone, with a 7-day free Premium trial.",
+    "Turn any recipe gluten-free, check ingredient labels, and see gluten-free options at 80+ restaurant chains. Free on iPhone, with a 7-day free Premium trial.",
   alternates: { canonical: "/" },
   openGraph: {
     title: SHARE_TITLE,
@@ -75,7 +75,7 @@ const jsonLd = [
     installUrl: APP_STORE_URL,
     image: "https://eatsift.app/sift-icon.png",
     description:
-      "Turn any recipe gluten-free, check ingredient labels, and see what's safe to order at 80+ restaurant chains.",
+      "Turn any recipe gluten-free, check ingredient labels, and see gluten-free options at 80+ restaurant chains.",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   },
   {
@@ -153,7 +153,7 @@ export default function WelcomePage() {
           </li>
           <li>
             <Link href="/gluten-free-fast-food" className="font-semibold text-leaf-700 underline">
-              Gluten-free fast food, ranked for celiac
+              Gluten-free fast food, ranked by comfort level
             </Link>
           </li>
           <li>

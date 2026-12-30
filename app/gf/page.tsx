@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { GLUTEN_TERMS, STATUS_META } from "@/lib/gluten-reference";
-import { slugify, SITE, socialMeta } from "@/lib/seo";
+import { slugify, SITE, socialMeta, titleCaseIngredient } from "@/lib/seo";
 import { GuideCta } from "@/components/GuideCta";
 
 const title = "Is It Gluten-Free? 100+ Ingredients Explained | Sift";
@@ -44,7 +44,7 @@ export default function GfIndexPage() {
           <li key={t.term} className="flex items-center gap-2">
             <span className={`inline-block h-2 w-2 rounded-full ${STATUS_META[t.status].dot}`} />
             <Link href={`/gf/${slugify(t.term)}`} className="font-semibold text-leaf-700 underline">
-              Is {t.term.toLowerCase()} gluten-free?
+              Is {titleCaseIngredient(t.term)} gluten-free?
             </Link>
           </li>
         ))}
