@@ -27,11 +27,11 @@ export function CuisineHub({ hub }: { hub: Hub }) {
 
   const faqs = [
     {
-      q: `What is the safest ${hub.label.toLowerCase()} for celiac?`,
+      q: `Which ${hub.label} chains rank highest for a strict gluten-free diet?`,
       a:
         top.length > 0
-          ? `In Sift's grading, ${top.slice(0, 4).map((x) => x.r.name).join(", ")} rank highest for a strict celiac eater. Kitchen practices vary by location, so tell staff about the allergy and confirm before ordering.`
-          : `No ${hub.label.toLowerCase()} chain in Sift's data grades as fully safe for a strict celiac eater — choose the highest-graded option below, ask about shared surfaces and fryers, and confirm at your location.`,
+          ? `In Sift's grading, ${top.slice(0, 4).map((x) => x.r.name).join(", ")} rank highest for a highest-caution gluten-free diner. Kitchen practices vary by location, so tell staff you need gluten-free handling and confirm before ordering.`
+          : `No ${hub.label} chain in Sift's data grades at the top for a highest-caution gluten-free diner — choose the highest-graded option below, ask about shared surfaces and fryers, and confirm at your location.`,
     },
     ...hub.faqs,
   ];
@@ -59,7 +59,7 @@ export function CuisineHub({ hub }: { hub: Hub }) {
         placement="top"
         pageType="cuisine"
         slug={hub.slug}
-        text={`Sift grades every ${hub.label.toLowerCase()} spot for exactly how strict you need to be — and finds safe options near you.`}
+        text={`Sift grades every ${hub.label} spot for exactly how strict you need to be — restaurant guides graded to your comfort level.`}
       />
 
       {list.length > 0 ? (
@@ -70,7 +70,7 @@ export function CuisineHub({ hub }: { hub: Hub }) {
                 <Link href={`/eat/${slugify(r.name)}`} className="font-semibold text-leaf-700 underline">
                   {i + 1}. {r.name}
                 </Link>
-                <span className="chip shrink-0 bg-grain-100 text-grain-800">Celiac grade {grade}</span>
+                <span className="chip shrink-0 bg-grain-100 text-grain-800">Comfort grade {grade}</span>
               </div>
               <p className="mt-1 text-sm text-gray-600">{r.summary}</p>
               <p className="mt-1 text-xs text-gray-500">{fryerNote(r)}</p>
@@ -97,7 +97,7 @@ export function CuisineHub({ hub }: { hub: Hub }) {
       <GuideCta
         pageType="cuisine"
         slug={hub.slug}
-        text="Not strict celiac? Sift re-grades every restaurant for how careful you need to be."
+        text="Sift re-grades every restaurant for how careful you need to be."
       />
 
       <section className="mt-10">

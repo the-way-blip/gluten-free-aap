@@ -38,7 +38,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     ],
     orderingTips: [
       "Say 'Protein Style' for a lettuce-wrapped burger.",
-      "Fries are cooked in a dedicated fryer with nothing breaded. Still mention celiac so they change gloves.",
+      "Fries are cooked in a dedicated fryer with nothing breaded. Still mention gluten-free so they change gloves.",
       "Mention the allergy so they change gloves.",
     ],
   },
@@ -63,7 +63,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     ],
     orderingTips: [
       "Order it 'in a bowl' or as a lettuce wrap and ask for a glove change.",
-      "Fries are a safe bet here thanks to the dedicated fryer.",
+      "Fries are a simpler order here thanks to the dedicated fryer.",
       "Ask them to grill your patty on a clean spot away from buns.",
     ],
   },
@@ -112,7 +112,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     ],
     orderingTips: [
       "Ask for the gluten-free bun (sealed/separate).",
-      "Fries are cooked separately — usually safe.",
+      "Fries are cooked separately — usually gluten-free.",
       "Request a glove change and clean griddle area.",
     ],
   },
@@ -181,7 +181,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     ],
     orderingTips: [
       "A plain patty is about it — there's no GF bun.",
-      "Fries are not safe for cross-contamination.",
+      "Fries share oil with breaded items, so cross-contact is likely.",
       "Better chains usually exist nearby; use in a pinch.",
     ],
   },
@@ -266,7 +266,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     crossContaminationProtocol: true,
     hasGfMenu: true,
     summary:
-      "One of the most celiac-friendly fast-food chains: a sealed gluten-free bun, grilled nuggets/filets, and waffle fries cooked in a dedicated canola fryer.",
+      "One of the stronger gluten-free fast-food chains: a sealed gluten-free bun, grilled nuggets/filets, and waffle fries cooked in a dedicated canola fryer.",
     menu: [
       { name: "Grilled nuggets / filet", status: "naturally-gf" },
       { name: "Gluten-free bun (packaged)", status: "gf-menu-item" },
@@ -275,7 +275,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     ],
     orderingTips: [
       "Get grilled (not breaded) nuggets or filet and the sealed GF bun.",
-      "Waffle fries are cooked in a dedicated fryer — usually safe.",
+      "Waffle fries are cooked in a dedicated fryer — usually gluten-free.",
       "Ask for a glove change when they plate it.",
     ],
   },
@@ -290,14 +290,14 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     crossContaminationProtocol: false,
     hasGfMenu: false,
     summary:
-      "Built around breaded fried chicken with shared oil. Almost nothing is safe beyond a couple of plain sides.",
+      "Built around breaded fried chicken with shared oil. Almost nothing is gluten-free beyond a couple of plain sides.",
     menu: [
       { name: "Green beans / corn (verify)", status: "gf-modifiable" },
       { name: "Mashed potatoes (no gravy)", status: "gf-modifiable", note: "Gravy contains wheat." },
       { name: "All chicken / biscuits", status: "risky" },
     ],
     orderingTips: [
-      "Realistically not a safe choice — fried, breaded everything.",
+      "Realistically a poor gluten-free fit — fried, breaded everything.",
       "At most, a plain side; verify with the allergen guide.",
     ],
   },
@@ -330,7 +330,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     crossContaminationProtocol: false,
     hasGfMenu: false,
     summary:
-      "The whole menu is breaded chicken fingers, fries, and Texas toast — all gluten or shared fryer. Effectively nothing safe.",
+      "The whole menu is breaded chicken fingers, fries, and Texas toast — all gluten or shared fryer. Effectively nothing gluten-free.",
     menu: [
       { name: "Coleslaw (verify)", status: "gf-modifiable" },
       { name: "Chicken fingers / fries / toast", status: "risky" },
@@ -350,7 +350,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     summary:
       "Classic (bone-in) wings are naturally gluten-free, but they're fried in shared oil with breaded boneless wings and fries.",
     menu: [
-      { name: "Classic wings + GF-safe rub", status: "risky", note: "Shared fryer with breaded items." },
+      { name: "Classic wings + GF rub", status: "risky", note: "Shared fryer with breaded items." },
       { name: "Fries / boneless / corn (cooked w/ wheat)", status: "risky" },
     ],
     orderingTips: [
@@ -511,7 +511,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
       { name: "Anything with flour tortilla / fried", status: "risky" },
     ],
     orderingTips: [
-      "A Power Bowl without strips is the safest bet; expect some cross-contact.",
+      "A Power Bowl without strips is the simpler order; expect some cross-contact.",
       "Use the online allergen tool to build a meal.",
     ],
   },
@@ -649,7 +649,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     ],
     orderingTips: [
       "Check the allergen list — very few items qualify.",
-      "Expect shared woks/serving spoons; risky for celiac.",
+      "Expect shared woks/serving spoons; cross-contact is likely.",
     ],
   },
   {
@@ -711,7 +711,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     crossContaminationProtocol: false,
     hasGfMenu: false,
     summary:
-      "It's a bakery — airborne flour and shared prep make it tough for celiac. Some soups and salads have no gluten ingredients, but cross-contact is high.",
+      "It's a bakery — airborne flour and shared prep make it tough when you avoid traces. Some soups and salads have no gluten ingredients, but cross-contact is high.",
     menu: [
       { name: "Some soups (verify)", status: "gf-modifiable" },
       { name: "Salads, no croutons", status: "gf-modifiable" },
@@ -719,7 +719,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     ],
     orderingTips: [
       "Pick a no-gluten-ingredient soup or salad and ask for a glove change.",
-      "Be aware the whole bakery has flour in the air — risky for celiac.",
+      "Be aware the whole bakery has flour in the air — cross-contact is likely.",
     ],
   },
   {
@@ -740,7 +740,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
       { name: "Donuts / bakery / sandwiches", status: "risky" },
     ],
     orderingTips: [
-      "Treat it as a drinks stop; skip the food for safety.",
+      "Treat it as a drinks stop; skip the food if you avoid traces.",
       "Confirm any flavored syrup is gluten-free.",
     ],
   },
@@ -763,7 +763,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
       { name: "Pancakes / regular toast", status: "risky" },
     ],
     orderingTips: [
-      "Ask for the gluten-free guide and flag celiac to your server.",
+      "Ask for the gluten-free guide and tell your server you need gluten-free handling.",
       "Request GF bread and a clean pan for eggs.",
     ],
   },
@@ -780,7 +780,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     crossContaminationProtocol: true,
     hasGfMenu: true,
     summary:
-      "Offers a gluten-free crust and keto crust, and will change gloves and use a separate prep procedure. The oven is shared, so it's good for sensitivity but riskier for celiac.",
+      "Offers a gluten-free crust and keto crust, and will change gloves and use a separate prep procedure. The oven is shared, so it's a better fit for ingredient-only avoidance than highest-caution dining.",
     menu: [
       { name: "Gluten-free crust pizza", status: "gf-menu-item" },
       { name: "Keto crust", status: "gf-menu-item" },
@@ -789,7 +789,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     ],
     orderingTips: [
       "Ask for the GF crust plus a glove change and clean prep.",
-      "Shared oven means some risk — best for non-celiac.",
+      "Shared oven means some risk — a better fit if you only avoid gluten ingredients.",
     ],
   },
   {
@@ -825,14 +825,14 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     crossContaminationProtocol: false,
     hasGfMenu: true,
     summary:
-      "Sells a gluten-free crust, but Domino's explicitly states it's NOT recommended for celiac — pizzas are prepped in a shared, flour-heavy kitchen.",
+      "Sells a gluten-free crust, but Domino's explicitly states it's not intended for people avoiding traces — pizzas are prepped in a shared, flour-heavy kitchen.",
     menu: [
-      { name: "Gluten-free crust (small)", status: "gf-menu-item", note: "Not celiac-safe per Domino's." },
+      { name: "Gluten-free crust (small)", status: "gf-menu-item", note: "Domino's says this is not intended for people avoiding traces." },
       { name: "Most toppings & sauces", status: "naturally-gf" },
       { name: "Regular dough / breads / pasta", status: "risky" },
     ],
     orderingTips: [
-      "Fine if you're just avoiding gluten ingredients, not for celiac.",
+      "Fine if you're just avoiding gluten ingredients; shared prep is the issue if you avoid traces.",
       "Ask for a glove change, but expect shared prep.",
     ],
   },
@@ -847,14 +847,14 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     crossContaminationProtocol: false,
     hasGfMenu: true,
     summary:
-      "Offers a gluten-free Udi's crust at participating locations, but the shared kitchen means it isn't suitable for celiac.",
+      "Offers a gluten-free Udi's crust at participating locations, but the shared kitchen means cross-contact is likely.",
     menu: [
-      { name: "Gluten-free crust (where offered)", status: "gf-menu-item", note: "Not celiac-safe." },
+      { name: "Gluten-free crust (where offered)", status: "gf-menu-item", note: "Shared prep; confirm handling at your location." },
       { name: "Toppings & sauce", status: "naturally-gf" },
       { name: "Regular crust / pasta / breadsticks", status: "risky" },
     ],
     orderingTips: [
-      "Okay for gluten-avoiders; not for celiac due to shared prep.",
+      "Okay for gluten-avoiders; shared prep is the issue if you avoid traces.",
       "Confirm your location actually offers the GF crust.",
     ],
   },
@@ -869,9 +869,9 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     crossContaminationProtocol: false,
     hasGfMenu: true,
     summary:
-      "Has offered a gluten-free crust, but the shared kitchen and flour mean it's positioned for gluten-avoiders, not celiac.",
+      "Has offered a gluten-free crust, but the shared kitchen and flour mean it's positioned for gluten-avoiders who are not avoiding traces.",
     menu: [
-      { name: "Gluten-free crust (where offered)", status: "gf-menu-item", note: "Not celiac-safe." },
+      { name: "Gluten-free crust (where offered)", status: "gf-menu-item", note: "Shared prep; confirm handling at your location." },
       { name: "Toppings & sauce", status: "naturally-gf" },
       { name: "Regular dough / breadsticks", status: "risky" },
     ],
@@ -926,7 +926,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     ],
     orderingTips: [
       "Ask for the gluten-free menu — it's extensive and clearly marked.",
-      "Flag celiac so they use clean water and prep.",
+      "Ask for gluten-free handling so they use clean water and prep.",
     ],
   },
   {
@@ -940,7 +940,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     crossContaminationProtocol: true,
     hasGfMenu: true,
     summary:
-      "Offers a gluten-free pizza crust with a dedicated prep protocol (separate cutter, gloves) plus GF salads. Shared oven adds some risk for celiac.",
+      "Offers a gluten-free pizza crust with a dedicated prep protocol (separate cutter, gloves) plus GF salads. Shared oven adds some cross-contact risk.",
     menu: [
       { name: "Gluten-free crust pizza", status: "gf-menu-item" },
       { name: "Many salads (no croutons)", status: "gf-modifiable" },
@@ -1064,7 +1064,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     ],
     orderingTips: [
       "Ask for the GF bun and whether they can do fries in dedicated oil.",
-      "Use the allergen menu and flag celiac.",
+      "Use the allergen menu and ask for gluten-free handling.",
     ],
   },
 
@@ -1135,7 +1135,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
       { name: "Regular pizza / pasta / fried", status: "risky" },
     ],
     orderingTips: [
-      "Ask for the gluten-free menu and flag celiac.",
+      "Ask for the gluten-free menu and gluten-free handling.",
       "Skip fried sides; confirm GF pizza prep steps.",
     ],
   },
@@ -1173,7 +1173,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     crossContaminationProtocol: false,
     hasGfMenu: true,
     summary:
-      "Has a 'Gluten Smart' menu (and even GF cheesecake), but the enormous shared kitchen means cross-contact is a real concern for celiac.",
+      "Has a 'Gluten Smart' menu (and even GF cheesecake), but the enormous shared kitchen means cross-contact is a real concern if you avoid traces.",
     menu: [
       { name: "Gluten Smart menu items", status: "gf-menu-item" },
       { name: "Gluten-free cheesecake", status: "gf-menu-item" },
@@ -1182,7 +1182,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     ],
     orderingTips: [
       "Ask specifically for the 'Gluten Smart' menu.",
-      "Flag celiac — the busy kitchen makes cross-contact likely otherwise.",
+      "Ask for gluten-free handling — the busy kitchen makes cross-contact likely otherwise.",
     ],
   },
   {
@@ -1248,7 +1248,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
       { name: "Biscuits / fried / dumplings", status: "risky" },
     ],
     orderingTips: [
-      "Build a breakfast of eggs + grilled meat + GF-safe sides.",
+      "Build a breakfast of eggs + grilled meat + gluten-free sides.",
       "Confirm sides aren't dusted with flour or fried.",
     ],
   },
@@ -1271,7 +1271,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
       { name: "Pancakes / hash browns / fried", status: "risky" },
     ],
     orderingTips: [
-      "Use the allergen menu to assemble a safe breakfast.",
+      "Use the allergen menu to assemble a gluten-free breakfast.",
       "Ask for eggs cooked in a clean pan, not the shared grill.",
     ],
   },
@@ -1320,7 +1320,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
       { name: "Flan / crème brûlée", status: "naturally-gf" },
     ],
     orderingTips: [
-      "Tell staff you have celiac and ask which meats to avoid.",
+      "Tell staff you need gluten-free handling and ask which meats to avoid.",
       "Skip croutons, breaded items, and pasta salads on the bar.",
       "Rely on the naturally-GF items rather than a formal protocol.",
     ],
@@ -1346,7 +1346,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     ],
     orderingTips: [
       "Request the printed gluten-sensitive menu.",
-      "Ask the server to flag the kitchen for celiac handling.",
+      "Ask the server to flag the kitchen for gluten-free handling.",
       "Skip the bread service and breaded sides.",
     ],
   },
@@ -1484,7 +1484,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     crossContaminationProtocol: false,
     hasGfMenu: true,
     summary:
-      "Most of the menu is gluten-free by ingredient if you avoid the wraps: grilled chicken, rice, beans, and build-your-own TropiChop bowls. Not a dedicated facility; better for sensitivity than strict celiac without care.",
+      "Most of the menu is gluten-free by ingredient if you avoid the wraps: grilled chicken, rice, beans, and build-your-own TropiChop bowls. Not a dedicated facility; better for ingredient-only avoidance than highest-caution dining without care.",
     menu: [
       { name: "Grilled chicken breast", status: "naturally-gf" },
       { name: "TropiChop bowl (rice + chicken)", status: "gf-modifiable" },
@@ -1567,7 +1567,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     orderingTips: [
       "Stick to fruit smoothies and açaí/pitaya bowls.",
       "Order wraps as a bowl, no tortilla.",
-      "Shared prep; flag celiac for fresh gloves.",
+      "Shared prep; ask for fresh gloves and gluten-free handling.",
     ],
   },
   {
@@ -1605,7 +1605,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     crossContaminationProtocol: false,
     hasGfMenu: true,
     summary:
-      "Offers GF bread at some locations plus GF-able salads, baked-potato 'spuds', and select soups. No dedicated GF menu and shared prep — a reasonable sensitivity option, not celiac-safe without confirming.",
+      "Offers GF bread at some locations plus GF-able salads, baked-potato 'spuds', and select soups. No dedicated GF menu and shared prep — a reasonable sensitivity option, confirm handling before you treat it as a highest-caution option.",
     menu: [
       { name: "Grilled chicken spud (baked potato)", status: "gf-modifiable" },
       { name: "Italian chopped salad (no croutons)", status: "gf-modifiable" },
@@ -1664,7 +1664,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     ],
     orderingTips: [
       "Ask for the GF menu and the GF pasta substitution.",
-      "Tell your server you have celiac so the chef is alerted.",
+      "Tell your server you need gluten-free handling so the chef is alerted.",
       "Ask about a fresh pot of water; skip the bread service.",
     ],
   },
@@ -1679,7 +1679,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     crossContaminationProtocol: true,
     hasGfMenu: true,
     summary:
-      "Uses a certified GF crust made in a dedicated facility and preps it at a separate station with changed gloves and a screen. Widely praised crust, but GF pizzas bake in the shared oven, so safety varies by location.",
+      "Uses a certified GF crust made in a dedicated facility and preps it at a separate station with changed gloves and a screen. Widely praised crust, but GF pizzas bake in the shared oven, so handling varies by location.",
     menu: [
       { name: "GF pizza (certified crust)", status: "gf-menu-item", note: "Small size; dedicated-facility crust." },
       { name: "Build-your-own GF pizza", status: "gf-menu-item" },
@@ -1739,7 +1739,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     orderingTips: [
       "Request the gluten-friendly/allergen menu.",
       "Choose wood-grilled fish; avoid all fried items.",
-      "Tell the server it's a celiac order for clean grill prep.",
+      "Tell the server you need gluten-free handling for clean grill prep.",
     ],
   },
   {
@@ -1836,7 +1836,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     orderingTips: [
       "Use the online allergen filter to confirm GF items.",
       "Order grilled proteins with naturally-GF sides; skip biscuits.",
-      "Tell staff it's celiac for cross-contact precautions.",
+      "Tell staff you need gluten-free handling for cross-contact precautions.",
     ],
   },
   {
@@ -1850,7 +1850,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     crossContaminationProtocol: false,
     hasGfMenu: true,
     summary:
-      "The core is naturally gluten-free: citrus fire-grilled chicken, rice, beans, salsas, and many bowls. Shared kitchen without dedicated GF utensils, but the flame-grilled model means lots of safe-by-ingredient choices.",
+      "The core is naturally gluten-free: citrus fire-grilled chicken, rice, beans, salsas, and many bowls. Shared kitchen without dedicated GF utensils, but the flame-grilled model means lots of gluten-free-by-ingredient choices.",
     menu: [
       { name: "Fire-grilled chicken (all cuts)", status: "naturally-gf" },
       { name: "Beans & rice", status: "naturally-gf" },
@@ -1875,7 +1875,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     crossContaminationProtocol: false,
     hasGfMenu: true,
     summary:
-      "Publishes a celiac/GF reference but offers only lettuce wraps (no GF bun), so a Charburger 'protein style' is the main path. Fries share a fryer with breaded items — a sensitivity-level choice.",
+      "Publishes a gluten-free reference but offers only lettuce wraps (no GF bun), so a Charburger 'protein style' is the main path. Fries share a fryer with breaded items — a sensitivity-level choice.",
     menu: [
       { name: "Charburger protein style (lettuce wrap)", status: "gf-modifiable" },
       { name: "Salads (no croutons)", status: "gf-modifiable" },
@@ -1898,7 +1898,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     crossContaminationProtocol: false,
     hasGfMenu: false,
     summary:
-      "Stocks Udi's gluten-free buns and lettuce wraps and will grill the bun separately if asked; most (but not all) locations use dedicated fry oil. Shared prep with no formal celiac program — confirm the fryer at your store.",
+      "Stocks Udi's gluten-free buns and lettuce wraps and will grill the bun separately if asked; most (but not all) locations use dedicated fry oil. Shared prep with no formal gluten-free program — confirm the fryer at your store.",
     menu: [
       { name: "Burger on Udi's GF bun", status: "gf-menu-item" },
       { name: "Lettuce-wrap burger", status: "gf-modifiable" },

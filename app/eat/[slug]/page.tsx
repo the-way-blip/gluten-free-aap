@@ -32,7 +32,7 @@ function fryerAnswer(r: Restaurant): string {
     return `${r.name}'s own allergen information doesn't say how fried food is cooked, so treat the fryer as unconfirmed and ask before you order it.`;
   if (r.dedicatedFryer)
     return `There's no shared-fryer risk at ${r.name}.`;
-  return `Yes. Fried food at ${r.name} shares oil with breaded items, so fried foods aren't safe for celiac even when the item itself has no gluten.`;
+  return `Yes. Fried food at ${r.name} shares oil with breaded items, so fried foods can pick up gluten even when the item itself has none. Cross-contact varies by kitchen.`;
 }
 
 function fryerChip(r: Restaurant): { label: string; cls: string } {
@@ -63,8 +63,8 @@ function faqsFor(r: Restaurant) {
     },
     { q: `Does ${r.name} use a shared fryer?`, a: fryerAnswer(r) },
     {
-      q: `Is ${r.name} safe for celiac?`,
-      a: `Sift grades ${r.name} ${strict.letter} (${GRADE_LABELS[strict.letter].toLowerCase()}) for a strict celiac eater, versus ${r.baseGrade} for someone only avoiding gluten as an ingredient. ${strict.reasons.join(" ")}`,
+      q: `How does Sift grade ${r.name} for a strict gluten-free diet?`,
+      a: `Sift grades ${r.name} ${strict.letter} (${GRADE_LABELS[strict.letter].toLowerCase()}) for a highest-caution gluten-free diner, versus ${r.baseGrade} for someone only avoiding gluten as an ingredient. ${strict.reasons.join(" ")}`,
     },
   ];
 }
@@ -129,7 +129,7 @@ export default function EatPage({ params }: { params: { slug: string } }) {
       </h1>
       <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
         <span className="chip bg-leaf-50 text-leaf-700">Best-case grade: {r.baseGrade}</span>
-        <span className="chip bg-grain-100 text-grain-800">Strict celiac grade: {strict.letter}</span>
+        <span className="chip bg-grain-100 text-grain-800">Highest-caution grade: {strict.letter}</span>
         <span className={`chip ${fryer.cls}`}>{fryer.label}</span>
         {r.hasGfMenu && <span className="chip bg-grain-100 text-grain-800">Has a GF menu</span>}
       </div>
@@ -145,7 +145,7 @@ export default function EatPage({ params }: { params: { slug: string } }) {
       />
 
       <h2 className="font-display mt-8 text-xl font-semibold text-grain-900">
-        What&apos;s safe to order at {r.name}
+        Gluten-free options at {r.name}
       </h2>
       <ul className="mt-3 space-y-3">
         {r.menu.map((m, i) => {
@@ -190,7 +190,7 @@ export default function EatPage({ params }: { params: { slug: string } }) {
       <GuideCta
         pageType="eat"
         slug={params.slug}
-        text="The best-case grade assumes a relaxed eater. Strict celiac? Sift re-grades every restaurant for your level — shared fryers, oats, traces and all."
+        text="The best-case grade assumes a relaxed eater. Sift re-grades every restaurant for your comfort level — shared fryers, oats, traces and all."
       />
 
       {related.length > 0 && (

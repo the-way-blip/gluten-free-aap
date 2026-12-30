@@ -6,7 +6,7 @@ import { LEARN_PAGE, learnSlug } from "@/lib/learn-pages";
 export const metadata: Metadata = {
   title: "Living Gluten-Free: Practical Guides | Sift",
   description:
-    "Plain-English gluten-free guides: just diagnosed with celiac, where gluten hides, keeping your kitchen safe, ordering at restaurants and reading labels.",
+    "Plain-English gluten-free guides: just diagnosed with celiac, where gluten hides, keeping your kitchen gluten-free, ordering at restaurants and reading labels.",
   alternates: { canonical: "/learn" },
 };
 

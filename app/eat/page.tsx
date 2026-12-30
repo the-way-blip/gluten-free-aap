@@ -5,9 +5,9 @@ import { slugify, SITE, socialMeta } from "@/lib/seo";
 import { GuideCta } from "@/components/GuideCta";
 import { CUISINE_HUBS } from "@/lib/cuisine-hubs";
 
-const title = "Gluten-Free Restaurant Guides — What's Safe to Order | Sift";
+const title = "Gluten-Free Restaurant Guides — What to Order | Sift";
 const description =
-  "Gluten-free guides for 80+ US restaurant chains: what's naturally gluten-free, what to modify, shared-fryer risks, and how to order safely with celiac.";
+  "Gluten-free guides for 80+ US restaurant chains: what's naturally gluten-free, what to modify, shared-fryer risks, and what to ask your server.";
 
 export const metadata: Metadata = {
   title,
@@ -29,8 +29,8 @@ export default function EatIndexPage() {
         Gluten-free restaurant guides
       </h1>
       <p className="mt-2 text-gray-600">
-        What&apos;s safe to order at {SEED_RESTAURANTS.length}+ US chains — including
-        shared-fryer risks and celiac-level ordering tips. Guidance, not medical
+        Gluten-free options at {SEED_RESTAURANTS.length}+ US chains — including
+        shared-fryer risks and highest-caution ordering tips. Guidance, not medical
         advice; menus vary by location, so always confirm with staff.
       </p>
       <GuideCta

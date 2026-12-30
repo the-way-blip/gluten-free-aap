@@ -76,8 +76,8 @@ export const LEARN_GUIDES: LearnGuide[] = [
   {
     id: "kitchen-safe",
     emoji: "🍳",
-    title: "Keeping your kitchen safe",
-    blurb: "Avoiding cross-contamination at home (matters most for celiac).",
+    title: "Keeping your kitchen gluten-free",
+    blurb: "Avoiding cross-contact at home, which matters most when you avoid traces.",
     sections: [
       {
         heading: "The big offenders",
@@ -103,19 +103,19 @@ export const LEARN_GUIDES: LearnGuide[] = [
     id: "dining-out",
     emoji: "🍴",
     title: "How to order at a restaurant",
-    blurb: "A simple script and the questions that actually keep you safe.",
+    blurb: "A simple script and the questions to ask your server.",
     sections: [
       {
         heading: "What to say",
         points: [
-          "Lead with: \"I have a gluten allergy\" — kitchens take 'allergy' more seriously than 'preference,' even if it's celiac.",
+          "Lead with a clear gluten-free request — kitchens take a firm dietary need more seriously than a preference.",
           "Ask: \"Is there a dedicated fryer, or is the oil shared with breaded foods?\"",
           "Ask: \"Can the kitchen change gloves and use a clean prep surface?\"",
           "For sauces/marinades: \"Does this contain soy sauce, flour, or malt?\"",
         ],
       },
       {
-        heading: "Safer choices when unsure",
+        heading: "Simpler choices when unsure",
         points: [
           "Grilled (not breaded or fried) proteins, plain.",
           "Plain rice, baked potatoes, steamed vegetables.",
@@ -135,14 +135,14 @@ export const LEARN_GUIDES: LearnGuide[] = [
         heading: "Trust these",
         points: [
           "\"Certified Gluten-Free\" (GFCO and similar) — tested to ≤10 ppm, the gold standard.",
-          "\"Gluten-Free\" label — in the US (FDA) means under 20 ppm; safe for most celiacs.",
+          "\"Gluten-Free\" label — in the US (FDA) means under 20 ppm.",
           "US allergen law: 'wheat' must be listed in plain language if present.",
         ],
       },
       {
         heading: "Read carefully",
         points: [
-          "\"May contain wheat\" / \"made in a facility with wheat\" — voluntary warnings about cross-contact. Strict/celiac eaters should usually skip these.",
+          "\"May contain wheat\" / \"made in a facility with wheat\" — voluntary warnings about cross-contact. People who avoid traces for celiac or sensitivity often skip these.",
           "Barley and rye are NOT covered by US allergen labeling — scan the ingredient list for malt, etc.",
           "\"Wheat-free\" does NOT mean gluten-free (it can still contain barley or rye).",
         ],

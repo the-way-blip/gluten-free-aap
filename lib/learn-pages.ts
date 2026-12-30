@@ -14,7 +14,7 @@ export const LEARN_PAGE: Record<string, { slug: string; title: string; h1: strin
   },
   "kitchen-safe": {
     slug: "gluten-free-kitchen",
-    title: "How to Keep a Gluten-Free Kitchen Safe | Sift",
+    title: "How to Keep a Gluten-Free Kitchen | Sift",
     h1: "Keeping your kitchen gluten-free",
   },
   "dining-out": {

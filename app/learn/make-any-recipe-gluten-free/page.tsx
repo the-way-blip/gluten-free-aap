@@ -22,7 +22,7 @@ const STEPS = [
   "Swap each one using the chart below.",
   "Check the labels on packaged ingredients (spices, sauces, broth, chocolate chips) for a gluten-free claim.",
   "Expect small technique changes: gluten-free flour often needs a bit more liquid or a short rest, and gluten-free pasta cooks faster.",
-  "If you have celiac, keep the cooking gluten-free too: clean pans, separate toaster, and fresh oil for frying.",
+  "If you avoid traces for celiac or sensitivity, keep the cooking gluten-free too: clean pans, separate toaster, and fresh oil for frying.",
 ];
 
 export default function MakeAnyRecipeGfPage() {

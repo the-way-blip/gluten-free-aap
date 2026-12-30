@@ -49,6 +49,49 @@ export function socialMeta(
   };
 }
 
+const TITLE_SMALL_WORDS = new Set([
+  "a",
+  "an",
+  "and",
+  "as",
+  "at",
+  "but",
+  "by",
+  "for",
+  "in",
+  "of",
+  "on",
+  "or",
+  "the",
+  "to",
+  "vs",
+]);
+
+/**
+ * Title-case an ingredient or label term for SERP titles and H1s.
+ * "Oat milk" → "Oat Milk". Slugs stay unchanged because slugify lowercases.
+ */
+export function titleCaseIngredient(name: string): string {
+  const parts = name.split(/(\s+|\/|&|\(|\)|,)/);
+  let wordIndex = 0;
+  return parts
+    .map((part) => {
+      if (!part || /^(\s+|\/|&|\(|\)|,)$/.test(part)) return part;
+      const titled = part.replace(/[A-Za-z0-9']+/g, (word) => {
+        const isFirst = wordIndex === 0;
+        wordIndex += 1;
+        if (word === word.toUpperCase() && /[A-Z]/.test(word) && word.length <= 4) {
+          return word;
+        }
+        const lower = word.toLowerCase();
+        if (!isFirst && TITLE_SMALL_WORDS.has(lower)) return lower;
+        return lower.charAt(0).toUpperCase() + lower.slice(1);
+      });
+      return titled;
+    })
+    .join("");
+}
+
 /**
  * SERP title. Keeps "Is {name} Gluten-Free?" at the front and stays within
  * about 60 characters, adding "| Sift" only when it still fits.

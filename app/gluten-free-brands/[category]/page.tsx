@@ -86,8 +86,8 @@ export default function BrandCategoryPage({ params }: { params: { category: stri
       <p className="mt-3 leading-relaxed text-gray-700">
         These are {brands.length} {label.toLowerCase()} products that are easy to
         find in US grocery stores. {certified.length} of them carry a third-party
-        gluten-free certification. If you have celiac disease, certified products
-        made in a dedicated gluten-free facility are the safest choice.
+        gluten-free certification. People who avoid gluten for celiac or sensitivity
+        often look for certified products made in a dedicated gluten-free facility.
       </p>
 
       <ol className="mt-6 space-y-3">
